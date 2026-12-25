@@ -28,26 +28,27 @@
 <meta property="og:title" content="……">
 <meta property="og:description" content="聊天卡片里的描述">
 <meta property="og:url" content="https://……/app/">
-<meta property="og:image" content="https://……/app/share.jpg?v=2">
+<meta property="og:image" content="https://……/app/share.jpg?v=3">
 <meta itemprop="name" content="……">
 <meta itemprop="description" content="聊天卡片里的描述">
-<meta itemprop="image" content="https://……/app/share.jpg?v=2">
+<meta itemprop="image" content="https://……/app/share.jpg?v=3">
 ```
 
-- 图片要写完整的 `https://` 地址，用 JPG 或 PNG。这里用的是 600×600、约 80 KB 的 JPG。
+- 图片要写完整的 `https://` 地址，用 JPG 或 PNG。这里用的是 600×600、约 67 KB 的 JPG。
 
 ## 三、小图怎么选
 
 - 朋友圈里的小图只有指甲盖大。**先缩到 113×113 像素看一眼再决定**，大图好看不算数。
 - 直接做成正方形，主体放中间，自己裁好，不要留给微信裁。
-- 人物要裁紧，脸要大；背景留一样最能说明题目的东西。这里是男女主角加窗外的雪，一眼看出圣诞和两个人。
+- 可以用作品开头的那幅画，点进去看到的就是它。这里用的是开头的雪夜砖楼，亮着的窗在小图里很醒目。
+- 如果用人物，要裁紧，脸要大。
 - 冷暖对比、明暗对比强的画，缩小后还认得出。整张灰调的、东西摆得多的，缩小后会糊成一片。
 - 不要在图里放文字，缩小后看不清。
 
 ## 四、换了小图或标题以后
 
 - 已经发出去的卡片和朋友圈不会跟着变，要重新分享一次。【未试】
-- 微信可能会记住旧的。换图时把图片地址后面的 `?v=2` 加一；还是旧的，就在分享前打开的网址后面也加 `?v=2`。【未试】
+- 微信可能会记住旧的。换图时把图片地址后面 `?v=3` 里的数字加一；还是旧的，就在分享前打开的网址后面也加 `?v=2`。【未试】
 - GitHub Pages 推送后要等一两分钟才更新，浏览器还可能再缓存十分钟左右。
 
 ## 五、播放和全屏
