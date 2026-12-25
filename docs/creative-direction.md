@@ -10,7 +10,7 @@ Three things shape the design.
 2. **A place to be.** One poor flat by day and by lamplight, a street in the snow, a shop, a stove. A picture stays for ten seconds to half a minute, and is chosen to be lived in rather than looked at once.
 3. **Grey to amber.** Winter light and nearly no colour at the window; copper for the hair; blue dusk outside; then one lamp. The warmest picture is the one after everything has been given away.
 
-Nothing is revealed early. The contents list, captions, touch labels and sealed gallery plates are worded so that they do not give away the haircut, the combs or the watch.
+Nothing is revealed early. The contents list, captions and touch labels are worded so that they do not give away the haircut, the combs or the watch.
 
 An earlier version did much more: a carousel, comic panels, broken mirrors, tearing paper, about seventy pictures. It was busy. The engine can still do some of it; the story does not need it.
 

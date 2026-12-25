@@ -3,21 +3,21 @@
 const {el,on,clamp,ramp,lerp,store,mmss,esc}=LL; const $=s=>document.querySelector(s);
 class Player{
   constructor(work){
-    this.work=work; this.key=work.id+'.'; const P=this.prefs=Object.assign({rate:1,follow:'word',words:true,size:1,leading:1.62,calm:null,learn:false,vol:{}},store.get(this.key+'prefs',{}));
-    this.mixer=new LL.Mixer(P.vol); this.clock=new LL.Clock(this.mixer); this.clock.setRate(P.rate); this.clock.onblocked=()=>this.sync();
+    this.work=work; this.key=work.id+'.'; /* the reader sets the pace of the voice and, in the reading room, whether old words are explained; anything else an earlier version kept is not read */ const old=store.get(this.key+'prefs',{})||{},P=this.prefs={rate:old.rate||1,learn:!!old.learn};
+    this.mixer=new LL.Mixer({}); this.clock=new LL.Clock(this.mixer); this.clock.setRate(P.rate); this.clock.onblocked=()=>this.sync();
     this.scenes=work.timing.scenes; let o=0; this.scenes.forEach((s,i)=>{s.i=i;s.off=o;o+=s.dur;s.M=new LL.Moments(s)}); this.total=o; this.idx=0; this.mode='story'; this.tim=0; this.ptr=[0,0];this.pt=[0,0]; this.fired=0; this.compiled=new Map();
-    this.seen=new Set(store.get(this.key+'seen',[])); this.over=$('#over').getContext('2d'); this.letters=new LL.Lettering($('#letters'));
+    this.over=$('#over').getContext('2d'); this.letters=new LL.Lettering($('#letters'));
     const small=Math.min(screen.width,screen.height)<700; this.dprMax=small?2:1.75; this.q=1; this.easel=new LL.Easel($('#paint'),{max:small?1400:1920,force2d:/[?&]canvas2d/.test(location.search)});
-    this.calm=P.calm==null?LL.reducedOS.matches:P.calm; on(LL.reducedOS,'change',()=>{if(this.prefs.calm==null)this.setCalm(LL.reducedOS.matches,true)});
+    this.calm=LL.reducedOS.matches; on(LL.reducedOS,'change',()=>this.setCalm(LL.reducedOS.matches));
     this.applyPrefs(); this.resize(); on(window,'resize',()=>this.resize()); new ResizeObserver(()=>this.resize()).observe($('#stage'));
-    this.ui=new LL.Interface(this); this.letters.onblock=n=>{if(this.prefs.learn)this.ui.gloss(n)}; if(document.fonts)Promise.all([...document.fonts].map(f=>f.load().catch(()=>{}))).then(()=>LL.fx.forget()); this.frame=this.frame.bind(this); requestAnimationFrame(this.frame);
+    this.ui=new LL.Interface(this); if(document.fonts)Promise.all([...document.fonts].map(f=>f.load().catch(()=>{}))).then(()=>LL.fx.forget()); this.frame=this.frame.bind(this); requestAnimationFrame(this.frame);
     on(document,'visibilitychange',()=>{ if(document.hidden){ this.save(); if(this.clock.playing) this.hiddenTimer=setInterval(()=>this.step(performance.now(),true),400) } else{ clearInterval(this.hiddenTimer);
       /* back from a call or a locked screen: the system may have stopped the sound */
       if(this.clock.playing){this.mixer.unlock();const a=this.mixer.voice;if(a.paused&&!a.ended)this.clock.go()} } }); on(window,'pagehide',()=>this.save());
   }
-  applyPrefs(){const r=document.documentElement.style;r.setProperty('--size',this.prefs.size);r.setProperty('--leading',this.prefs.leading);document.body.classList.toggle('nowords',!this.prefs.words);document.body.classList.toggle('learn',!!this.prefs.learn);document.body.classList.toggle('calm',!!this.calm)}
+  applyPrefs(){document.body.classList.toggle('learn',!!this.prefs.learn);document.body.classList.toggle('calm',!!this.calm)}
   pref(k,v){this.prefs[k]=v;store.set(this.key+'prefs',this.prefs);this.applyPrefs();if(k==='rate')this.clock.setRate(v)}
-  setCalm(v,auto){this.calm=v;if(!auto)this.pref('calm',v);else this.applyPrefs()}
+  setCalm(v){this.calm=v;this.applyPrefs()}
   resize(){const r=$('#stage').getBoundingClientRect(); if(!r.width)return; this.cw=r.width;this.ch=r.height; const d=Math.min(devicePixelRatio||1,this.dprMax,2048/Math.max(r.width,1))*this.q; this.d=d; this.W=Math.round(r.width*d);this.H=Math.round(r.height*d); this.portrait=r.height>r.width*1.05; const c=this.over.canvas;c.width=this.W;c.height=this.H;
     const f=!this.portrait?1:clamp(1-292/this.ch,.5,.66); document.documentElement.style.setProperty('--art',f*100+'%'); this.vp={x:0,y:0,w:this.W,h:Math.round(this.H*f)}; document.body.classList.toggle('portrait',this.portrait)}
   /* ── scenes ── */
@@ -30,7 +30,7 @@ class Player{
   pic(n){const w=this.work;if(w.have&&!w.have[n]){const s=w.standin&&w.standin[n];if(!s)return[];n=s[0]}const m=this.work.maps[n];const a=[this.art(n+'.webp')];if(m)a.push(this.art(n+'.map.webp'));return a}
   voiceURL(i){return this.work.base+'audio/voice-'+this.scenes[i].id+'.mp3'}
   async go(i,t=0,play=this.clock.playing){
-    i=clamp(i,0,this.scenes.length-1); this.idx=i; this.letters.clear(); this.last=null; this.fired=t; this.finished=false; this.after=0; this.clock.playing=play; const s=this.scene; this.seen.add(s.id);store.set(this.key+'seen',[...this.seen]); this.comp(i);
+    i=clamp(i,0,this.scenes.length-1); this.idx=i; this.letters.clear(); this.last=null; this.fired=t; this.finished=false; this.after=0; this.clock.playing=play; const s=this.scene; this.comp(i);
     const voice=this.clock.open(this.voiceURL(i),s.dur,clamp(t,0,s.dur-.05)); this.preload(i); this.sync(); this.ui.sceneChanged(); this.save();
     await voice; if(this.idx!==i)return; clearTimeout(this.ahead); this.ahead=setTimeout(()=>{this.preload(i+1);if(this.scenes[i+1])LL.blob(this.voiceURL(i+1)).catch(()=>{});this.trim()},1500);
   }
@@ -53,7 +53,7 @@ class Player{
     const dt=Math.min(.1,(now-(this.prev||now))/1000);this.prev=now; const t=this.clock.tick(now),s=this.scene,c=this.comp(this.idx),M=s.M; if(!this.calm)this.tim+=dt;
     if(this.clock.playing){
       for(const q of c.sfx)if(q.at>this.fired&&q.at<=t&&t-q.at<.6)this.mixer.hit(q.path,q); if(t>this.fired)this.fired=t;
-      if(t>=s.dur-.04&&!this.finished){ if(this.idx<this.scenes.length-1){if(this.stopAfter){this.stopAfter=false;this.go(this.idx+1,0,false)}else this.go(this.idx+1,0,true)} else {this.finished=true;this.clock.stop();this.after=now;store.set(this.key+'pos',null);this.ui.ended();this.sync()} }
+      if(t>=s.dur-.04&&!this.finished){ if(this.idx<this.scenes.length-1){this.go(this.idx+1,0,true)} else {this.finished=true;this.clock.stop();this.after=now;store.set(this.key+'pos',null);this.ui.ended();this.sync()} }
     }
     const obj=this.object, playing=this.clock.playing||this.finished; const beds={};
     if(this.started){const b=(obj&&obj.beds)?obj.beds:c.beds?c.beds(t):{};for(const k in b)beds[this.work.base+'audio/'+k]=b[k]}
@@ -70,7 +70,7 @@ class Player{
       if(run.over){this.over.save();run.over(e);this.over.restore()}
       /* chapters part and meet in the dark, never with a jolt */
       if(!obj&&this.mode==='story'&&this.clock.playing){const i=this.idx,d=this.scene.dur;LL.fx.wash(e,'#0b0908',Math.max(i>0?1-ramp(t,0,.95):0,i<this.scenes.length-1?ramp(t,d-.8,d-.04):0))}
-      if(!obj&&this.mode==='story'&&this.started)this.letters.draw(c.text,t,this.prefs.follow);
+      if(!obj&&this.mode==='story'&&this.started)this.letters.draw(c.text,t);
       this.ui.hotspots(obj||this.mode!=='story'?[]:(c.hot||[]).filter(h=>t>=h.at&&t<(h.to||1e9)));
       this.easel.evict(this.dprMax>1.8?14:26); this.pace(dt);
     }
@@ -86,7 +86,7 @@ class Player{
   closeObject(){ if(!this.object)return; this.object=null; document.body.classList.remove('object'); this.ui.objectClosed(); if(this.resume){this.resume=false;this.play()} }
   setMode(m){ if(m===this.mode)return; if(this.object){this.resume=false;this.closeObject()} this.mode=m; document.body.dataset.mode=m; this.letters.clear(); this.resize(); this.ui.modeChanged(m); this.sync() }
   /* the page was reloaded under the reader (a new version, or a phone short of memory): back to the same moment, waiting for one tap */
-  back(at){ const i=this.scenes.findIndex(s=>s.id===at.s); if(this.started||i<0)return; this.started=true; document.body.classList.add('started'); this.go(i,at.t,false); if(at.m&&at.m!==this.mode)this.setMode(at.m); if(this.mode==='story'||this.mode==='audio'){document.querySelector('#back h2').textContent=this.scene.title;document.body.classList.add('back')} }
+  back(at){ const i=this.scenes.findIndex(s=>s.id===at.s); if(this.started||i<0)return; this.started=true; document.body.classList.add('started'); this.go(i,at.t,false); if((at.m==='audio'||at.m==='read')&&at.m!==this.mode)this.setMode(at.m); if(this.mode==='story'||this.mode==='audio'){document.querySelector('#back h2').textContent=this.scene.title;document.body.classList.add('back')} }
   begin(at){ this.ui.wake(); this.mixer.unlock(); this.started=true; document.body.classList.add('started'); if(at){const i=this.scenes.findIndex(s=>s.id===at.s);this.go(Math.max(0,i),at.t,true)}else this.go(0,0,true) }
 }
 LL.Player=Player;

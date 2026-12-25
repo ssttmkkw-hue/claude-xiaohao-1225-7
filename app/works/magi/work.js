@@ -1,4 +1,4 @@
-/* The Gift of the Magi — manifest, props and gallery. Story-specific; the engine knows none of this. */
+/* The Gift of the Magi — manifest and props. Story-specific; the engine knows none of this. */
 (LL=>{
 const W=LL.works.magi=Object.assign(LL.works.magi||{},{id:'magi',title:'The Gift of the Magi',author:'O. Henry',base:'works/magi/',maps:{},scenes:{},objects:{}});
 const {lerp,clamp,hash,ramp,ease}=LL,TAU=Math.PI*2; const A=n=>W.base+'art/obj/'+n;
@@ -49,43 +49,4 @@ W.standin={'table-top':['ground',[.36,.80,3.2],{soft:7,grade:[.42,.55,.04,1.02]}
  'della-curls':['della-short',[.50,.46,1.05,.57]],'della-wait':['della-short',[.51,.46,1.16,.57]],'della-gift':['della-short',[.50,.46,1.05,.57]],'jim-door':['jim-face',[.36,.42,1.02]],
  vestibule:['outside',[.50,.62,1.75,.50],{grade:[1.25,.84,-.02,1.0]}],'della-ask':['della-short',[.50,.46,1.05,.57]],welcome:['jim-face',[.50,.46,1.04,.29],{grade:[.97,.88,.09,1.02]}],'della-out':['della-bright',[.50,.46,1.08,.57],{grade:[.72,.94,-.10,1.03]}],'della-search':['street',[.62,.52,1.18,.62]],'jim-couch':['together',[.55,.42,1.45,.56]],
  embrace:['flat-night',[.36,.55,1.35]],combs:['della-short',[.47,.46,1.12,.57]],together:['flat-night',[.34,.56,1.2]]};
-W.gallery={
- /* looked up when asked, so that only pictures that exist are hung */
- get plates(){return[
-  {img:'della-count',scene:'coins',title:'Three times Della counted it',line:'Winter light, a bare table.'},
-  {img:'flat',scene:'flat',title:'A furnished flat at $8 per week',line:'The pier-glass hangs between the windows.'},
-  {img:'vestibule',scene:'flat',title:'The vestibule below',line:'A letter-box into which no letter would go.'},
-  {img:'welcome',scene:'flat',title:'Called “Jim”',line:'And greatly hugged.'},
-  {img:'della-window',scene:'window',title:'At the window',line:'A grey backyard, and nothing to buy a present with.'},
-  {img:'della-bright',scene:'window',title:'Many a happy hour',line:'Planning for something nice for him.'},
-  {img:'della-glass',scene:'glass',title:'Before the pier-glass',line:'Her eyes were shining brilliantly.'},
-  {img:'della-long',scene:'possessions',title:'Della’s hair',line:'One of the two possessions.'},
-  {img:'cascade',scene:'cascade',title:'A cascade of brown waters',line:'It reached below her knee.'},
-  {img:'della-tear',scene:'cascade',title:'Once she faltered',line:'A tear or two on the worn red carpet.'},
-  {img:'della-out',scene:'eve',title:'Her old brown jacket, her old brown hat',line:'The brilliant sparkle still in her eyes.'},
-  {img:'street',scene:'eve',title:'Christmas Eve',line:'A passage without words.'},
-  {img:'sofronie',scene:'sofronie',title:'Madame Sofronie',line:'Large, too white, chilly.'},
-  {img:'della-shop',scene:'sofronie',title:'Down rippled the brown cascade',line:'For the last time.'},
-  {img:'della-short',scene:'sofronie',title:'Afterwards',line:'The same face without it.'},
-  {img:'della-search',scene:'wings',title:'Ransacking the stores',line:'Two hours, on rosy wings.'},
-  {img:'della-curls',scene:'seven',title:'Tiny, close-lying curls',line:'Long, carefully, and critically.'},
-  {img:'flat-night',scene:'seven',title:'Seven o’clock',line:'The same room, waiting.'},
-  {img:'della-wait',scene:'seven',title:'The corner of the table',line:'His step on the stair.'},
-  {img:'jim-door',scene:'jim',title:'Jim',line:'He was only twenty-two.'},
-  {img:'della-ask',scene:'jim',title:'“Don’t you like me just as well?”',line:'She went for him.'},
-  {img:'embrace',scene:'combs',title:'Ten seconds',line:'The narrator is looking the other way.'},
-  {img:'combs',scene:'combs',title:'The Combs',line:'Pure tortoise shell, with jewelled rims.'},
-  {img:'della-keep',scene:'combs',title:'Hugged to her bosom',line:'Dim eyes, and a smile.'},
-  {img:'della-gift',scene:'watch',title:'Upon her open palm',line:'A chain for the watch.'},
-  {img:'jim-couch',scene:'watch',title:'Instead of obeying',line:'His hands under the back of his head.'},
-  {img:'together',scene:'watch',title:'Put the chops on',line:'What is left when everything has been given.'},
-  {img:'magi',scene:'magi',title:'The magi',line:'Wonderfully wise men.'}].filter(q=>!W.have||W.have[q.img])},
- get things(){return[
-  {obj:'coins',scene:'coins',title:'One dollar and eighty-seven cents',line:'Pick up the coins and turn them to the light.'},
-  {obj:'room',scene:'flat',title:'The flat',line:'Look about the room.'},
-  {obj:'watch',scene:'possessions',title:'Jim’s watch',line:'Open the cover, and listen.'},
-  {obj:'chain',scene:'wings',title:'The platinum fob chain',line:'Let it run through your fingers.'},
-  {obj:'combs',scene:'combs',title:'The combs',line:'Move the lamp behind the tortoise shell.'}].filter(q=>q.obj!=='combs'||!W.have||W.have.combs)},
- passages:[{id:'p1s1',scene:'coins'},{id:'p2s3',scene:'coins'},{id:'p5s2',scene:'window'},{id:'p9s1',scene:'cascade'},{id:'p17s8',scene:'wings'},{id:'p22s4',scene:'seven'},{id:'p31s5',scene:'jim'},{id:'p42s3',scene:'watch'},{id:'p43s5',scene:'magi'},{id:'p43s8',scene:'magi'}]
-};
 })(LL);

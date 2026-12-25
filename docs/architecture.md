@@ -12,11 +12,11 @@ app/
     timeline.js         Moments (names for instants) and Clock (follows the voice)
     text.js             lettering blocks that ink in with the voice
     effects.js          snow, dust, frost, steam, a lock of hair, line drawing
-    interface.js        controls, contents, settings, reading edition, gallery, learning
+    interface.js        controls, contents, settings, reading edition, old words
     player.js           conducts all of the above; `LL.shots` helper for dissolves
     engine.css
   works/magi/           everything about this story, and only this story
-    work.js             manifest, props (coins, watch, chain), gallery, listening view
+    work.js             manifest, props (coins, watch, chain), listening view
     objects.js          the object theatre: things to pick up
     scenes.js           direction of the fifteen scenes
     data/timing.js      the verified text with word times      (generated)

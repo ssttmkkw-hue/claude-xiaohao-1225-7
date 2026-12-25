@@ -20,14 +20,15 @@ Or build one file that needs no server at all:
 python3 tools/build_standalone.py
 ```
 
-## Four editions, one bookmark
+## Three editions, one bookmark
 
 - **The living book.** Paintings, voice, music, objects.
 - **The audiobook.** The voice, a lit window, and snow.
-- **The reading room.** The typeset text with margin notes; tap old words for their meaning; keep the ones you want.
-- **The gallery.** Plates and objects. Pages you have not reached stay under tissue.
+- **The reading room.** The typeset text with margin notes; tap old words for their meaning.
 
 Made for a phone held upright; wide screens get their own layout. Opening the book fills the screen. iPhones do not let a web page do that: use Share → Add to Home Screen instead.
+
+The one setting is the pace of the voice.
 
 Changing edition keeps your place. So does closing the page.
 
@@ -37,7 +38,6 @@ Changing edition keeps your place. So does closing the page.
 | ← → | previous, next sentence |
 | Shift ← → | previous, next scene |
 | R | say that sentence again |
-| T | show or hide the words |
 | M / F | mute / full screen |
 
 ## Papers
