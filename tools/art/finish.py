@@ -73,5 +73,4 @@ for n,j in A.items():
             t=Image.new('L',(mw,mh),0); ImageDraw.Draw(t).rectangle((b[0]*mw,b[1]*mh,b[2]*mw,b[3]*mh),fill=int(255*b[4])); s=Image.fromarray(np.maximum(np.asarray(s),np.asarray(t.filter(ImageFilter.GaussianBlur(9)))))
         Image.merge('RGB',(d,s,g)).save(f'{OUT}/{n}.map.webp',quality=90,method=5); done['maps'][n]=1
     print('done',n,big.size,os.path.getsize(f'{OUT}/{n}.webp')//1024,'KB',flush=True); json.dump(done,open(HERE+'/finished.json','w'))
-C=json.load(open(HERE+'/crowd.json')) if os.path.exists(HERE+'/crowd.json') else {}
-open(MAPS,'w').write('/* written by tools/art/finish.py: which pictures have a depth/sway/light map, and where the expression patches sit */\nObject.assign(LL.works.magi,'+json.dumps({'maps':{k:1 for k in sorted(done['maps'])},'rects':{k:[round(x,5) for x in v] for k,v in sorted(done['rects'].items())},**C},separators=(',',':'))+');\n')
+open(MAPS,'w').write('/* written by tools/art/finish.py: which pictures have a depth/sway/light map, and where the expression patches sit */\nObject.assign(LL.works.magi,'+json.dumps({'have':{f[:-5]:1 for f in sorted(os.listdir(OUT)) if f.endswith('.webp') and not f.endswith('.map.webp')},'maps':{k:1 for k in sorted(done['maps'])},'rects':{k:[round(x,5) for x in v] for k,v in sorted(done['rects'].items())}},separators=(',',':'))+');\n')

@@ -4,7 +4,6 @@ const W=LL.works.magi=Object.assign(LL.works.magi||{},{id:'magi',title:'The Gift
 const {lerp,clamp,hash,ramp,ease}=LL,TAU=Math.PI*2; const A=n=>W.base+'art/obj/'+n;
 const sp=(n,o)=>Object.assign({sprite:true,img:A(n+'.webp'),nrm:A(n+'.n.webp')},o);
 /* figures on the silhouette sheet: [x, y, w, h, direction] as fractions; filled by data/maps.js */
-W.crowd=[[0,0,1,1,1]];W.crowdAspect=1;
 /* ── props ── sizes in device pixels */
 const P=W.props={
   /* real diameters in mm, so the pile looks like money */
@@ -34,13 +33,18 @@ const P=W.props={
 };
 /* ── audiobook edition: one lit window and the snow ── */
 W.quiet=(p,e)=>({bg:[.05,.06,.09],planes:()=>[{img:'outside',cam:[.5+.02*Math.sin(e.tim*.03),.45,1.12],par:e.par(.8),focus:.4,glow:.35,grade:[.9,.72,-.1,1.02],px:[0,0,e.W,e.H],vig:.6}],over:e=>{const v=e.vp;e.vp={x:0,y:0,w:e.W,h:e.H};LL.fx.snow(e,{amt:.55,wind:.12,a:.8});LL.fx.gradient(e,[[0,'rgba(10,9,14,0)'],[.45,'rgba(10,9,14,.1)'],[1,'rgba(10,9,14,.88)']]);e.vp=v}});
+/* Two grounds are not paintings at all: a dark cloth and a dark table, made by throwing the lamplit room out of focus.
+   For the rest, until a picture is delivered, one that exists takes its place, framed to suit the moment. */
+W.standin={'table-top':['flat-night',[.36,.80,3.2],{soft:7,grade:[.42,.55,.04,1.02]}],velvet:['flat-night',[.47,.30,3.2],{soft:9,grade:[.30,.55,-.12,1.02]}],
+ 'della-count':['della-bright',[.48,.46,1.1],{grade:[.74,.90,-.10,1.03]}],'della-window':['flat',[.36,.36,1.5]],cascade:['della-bright',[.50,.46,1.05]],'jim-door':['jim-face',[.36,.42,1.02]],
+ embrace:['flat-night',[.36,.55,1.35]],combs:['della-short',[.47,.46,1.12]],together:['flat-night',[.34,.56,1.2]]};
 W.gallery={
- plates:[
+ /* looked up when asked, so that only pictures that exist are hung */
+ get plates(){return[
   {img:'della-count',scene:'coins',title:'Three times Della counted it',line:'Winter light, a bare table.'},
   {img:'flat',scene:'flat',title:'A furnished flat at $8 per week',line:'The pier-glass hangs between the windows.'},
-  {img:'yard',scene:'window',title:'A grey cat, a grey fence',line:'Painted almost without colour.'},
-  {img:'della-bright',scene:'glass',title:'Della',line:'The master portrait. Every later likeness was painted from it.'},
-  {img:'sheba',scene:'possessions',title:'The Queen of Sheba',line:'Across the airshaft.'},{img:'solomon',scene:'possessions',title:'King Solomon',line:'In the basement, with all his treasures.'},
+  {img:'della-window',scene:'window',title:'At the window',line:'A grey backyard, and nothing to buy a present with.'},
+  {img:'della-bright',scene:'glass',title:'Della',line:'The portrait every later likeness was painted from.'},
   {img:'cascade',scene:'cascade',title:'A cascade of brown waters',line:'It reached below her knee.'},
   {img:'street',scene:'eve',title:'Christmas Eve',line:'A passage without words.'},
   {img:'sofronie',scene:'sofronie',title:'Madame Sofronie',line:'Large, too white, chilly.'},
@@ -50,15 +54,13 @@ W.gallery={
   {img:'embrace',scene:'combs',title:'Ten seconds',line:'The narrator is looking the other way.'},
   {img:'combs',scene:'combs',title:'The Combs',line:'Pure tortoise shell, with jewelled rims.'},
   {img:'together',scene:'watch',title:'Put the chops on',line:'What is left when everything has been given.'},
-  {img:'magi',scene:'magi',title:'The magi',line:'Wonderfully wise men.'}],
- things:[
+  {img:'magi',scene:'magi',title:'The magi',line:'Wonderfully wise men.'}].filter(q=>!W.have||W.have[q.img])},
+ get things(){return[
   {obj:'coins',scene:'coins',title:'One dollar and eighty-seven cents',line:'Pick up the coins and turn them to the light.'},
   {obj:'room',scene:'flat',title:'The flat',line:'Look about the room.'},
-  {obj:'pane',scene:'window',title:'The frosted window',line:'Rub a clear place with your finger.'},
-  {obj:'mirror',scene:'glass',title:'The pier-glass',line:'See if you can master the art.'},
   {obj:'watch',scene:'possessions',title:'Jim’s watch',line:'Open the cover, and listen.'},
   {obj:'chain',scene:'wings',title:'The platinum fob chain',line:'Let it run through your fingers.'},
-  {obj:'combs',scene:'combs',title:'The combs',line:'Move the lamp behind the tortoise shell.'}],
+  {obj:'combs',scene:'combs',title:'The combs',line:'Move the lamp behind the tortoise shell.'}].filter(q=>q.obj!=='combs'||!W.have||W.have.combs)},
  passages:[{id:'p1s1',scene:'coins'},{id:'p2s3',scene:'coins'},{id:'p5s2',scene:'window'},{id:'p9s1',scene:'cascade'},{id:'p17s8',scene:'wings'},{id:'p22s4',scene:'seven'},{id:'p31s5',scene:'jim'},{id:'p42s3',scene:'watch'},{id:'p43s5',scene:'magi'},{id:'p43s8',scene:'magi'}]
 };
 })(LL);

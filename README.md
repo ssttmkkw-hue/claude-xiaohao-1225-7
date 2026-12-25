@@ -1,8 +1,8 @@
 # The Gift of the Magi
 
-*Living Literature, no. 1.* An illustrated, narrated, playable edition of O. Henry's story (1906): fifteen painted scenes, one voice, original music, winter street sound, and a few things you may pick up. The complete text is spoken and shown, unaltered.
+*Living Literature, no. 1.* An illustrated, narrated, playable edition of O. Henry's story (1906): one voice, a few quiet paintings, original music and winter street sound, and four small things you may pick up. The complete text is spoken and shown, unaltered.
 
-> **Work in progress.** The narration, text, music, sound and program are complete. Most of the paintings are still to be made; where one is missing the page stays dark and says *the paint is still wet…*
+> **Work in progress.** The narration, text, music, sound and program are complete. Twelve of nineteen paintings are in place; until the other seven arrive, existing ones stand in for them.
 >
 > **画图的人从这里开始：[ART_BRIEF.md](ART_BRIEF.md)**
 
@@ -46,5 +46,5 @@ Changing edition keeps your place. So does closing the page.
 - [Assets and licences](docs/assets-and-licences.md)
 - [What was tested, and how](docs/verification.md)
 - [Known limits, and what could come next](docs/limits-and-next.md)
-- [Art brief: every picture still needed](ART_BRIEF.md)
+- [Art brief: the seven pictures still needed](ART_BRIEF.md)
 - [Workshop studies](experiments/index.html) (serve the project folder, not `app`)

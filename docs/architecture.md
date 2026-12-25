@@ -18,10 +18,10 @@ app/
   works/magi/           everything about this story, and only this story
     work.js             manifest, props (coins, watch, chain), gallery, listening view
     objects.js          the object theatre: things to pick up
-    scenes-1.js, -2.js  direction of the fifteen scenes
+    scenes.js           direction of the fifteen scenes
     data/timing.js      the verified text with word times      (generated)
     data/notes.js       margin notes and glossary              (hand-written)
-    data/maps.js        which paintings have maps and patches  (generated)
+    data/maps.js        which paintings exist, their maps and patches (generated)
     art/  audio/        paintings and sound
 tools/                  how text, voice, music, foley and paintings were made
 ```
@@ -46,18 +46,22 @@ T.w('p42s3','sold')    // the word “sold” is spoken
 
 ```js
 S.window = (T, player) => ({
-  pictures: ['della-window','yard'],            // preloaded with the scene before
-  planes(e) { return shots(e, [{at:0, img:'della-window', cam:[[0,[.5,.45,1.06]],[8,[.55,.42,1.22]]]}, …]) },
-  over(e)   { fx.snow(e); fx.frost(e, …) },
-  text: [{ids:['p5s1'], cls:''}, …],            // sentence ids, never copied text
+  pictures: ['della-window','jim-face'],        // preloaded with the scene before
+  planes(e) { return shots(e, [                 // which picture, from when, from one framing to another, for how long
+    hold(0, 'della-window', [.5,.47,1.03], [.53,.43,1.16], 30),
+    jim(T.s('p5s9'), 1.02, 1.12, 12) ]) },
+  over(e)   { fx.snow(e) },
+  text: [{ids:['p5s1'], cls:''}, …],            // sentence ids, never copied text; '' left, 'r' right, 'c' centre
   beds: t => ({'wind.mp3': .5}),
   cues: [{path:'herjim.mp3', at:T.s('p5s9'), len:14}],
   sfx:  [{at:.4, path:'cloth.mp3'}],
-  hot:  [{obj:'pane', label:'Rub the frost', xy:[.62,.6], at:…, to:…}]
+  hot:  []
 })
 ```
 
-A plane is a painting with a camera and a few optional behaviours: depth parallax, cloth sway, lamplight, breathing, an expression patch, a tint, a lamp, ink-to-colour, torn paper, strips, ragged edge, a downward wipe.
+A plane is a painting with a camera and a few optional behaviours: depth parallax, cloth sway, lamplight, breathing, an expression patch, a tint, a lamp. The easel can also do ink-to-colour, strips and torn edges; this story does not use them.
+
+If a picture has not been delivered, `standin` in `work.js` names one that exists and how to frame it. As soon as `tools/art/intake.py` accepts the real one, it is used instead.
 
 ## Replacing the narration
 

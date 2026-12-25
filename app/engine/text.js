@@ -5,7 +5,7 @@ class Lettering{
   clear(){this.live.forEach(b=>b.el.remove());this.live.clear()}
   /* blocks: [{ids, cls, lead, tail, html?}] built once per scene */
   static compile(M,defs){
-    const out=[]; for(const d of defs){const ids=d.ids||expand(M,d.from,d.to||d.from); const a=M.s(ids[0]),b=M.e(ids[ids.length-1]); out.push(Object.assign({},d,{ids,key:ids.join('_')+(d.cls||''),a:a-(d.lead==null?.35:d.lead),b:b+(d.tail==null?1.1:d.tail),items:ids.map(i=>M.i(i))}))}
+    const out=[]; for(const d of defs){const ids=d.ids||expand(M,d.from,d.to||d.from); const a=M.s(ids[0]),b=M.e(ids[ids.length-1]); out.push(Object.assign({},d,{ids,key:ids.join('_')+(d.cls||''),a:a-(d.lead==null?.35:d.lead),b:b+(d.tail==null?1.1:d.tail),items:ids.map(i=>M.i(i))}));const q=out[out.length-1];if(q.items.reduce((n,i)=>n+i.w.reduce((m,w)=>m+w[2].length+1,0),0)>(/big/.test(q.cls)?85:135))q.cls=((q.cls||'')+' long').trim()}
     out.sort((x,y)=>x.a-y.a); for(let i=0;i<out.length-1;i++)if(!out[i].overlap&&out[i].b>out[i+1].a-.15)out[i].b=out[i+1].a-.15; return out;
   }
   static sentenceHTML(it,from=0,to=1e9){return it.w.slice(from,to).map((w,i)=>`<span class="w" data-i="${i+from}">${esc(w[2])}</span>`+(w[3]?' ':'')).join('')}

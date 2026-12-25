@@ -13,8 +13,8 @@ SHOTS={s['name']:s for s in json.load(open(ROOT+'/art-requests/shots.json',encod
 SWAY={k:v['sway'] for k,v in json.load(open(H+'approved.json')).items() if 'sway' in v}
 check,crop='--check' in sys.argv,'--crop' in sys.argv
 if '--list' in sys.argv:
-    for n,s in sorted(SHOTS.items(),key=lambda x:(x[1]['priority'],x[0])):
-        if s['status'] in('todo','redo'): print(s['priority'],s['status'].ljust(5),n.ljust(16),'in app' if os.path.exists(ART+n+'.webp') else 'MISSING')
+    for n,s in sorted(SHOTS.items(),key=lambda x:({'new':0,'better':1}.get(x[1]['status'],2),x[0])):
+        if s['status'] in('new','better'): print(s['status'].ljust(6),n.ljust(16),'in app' if os.path.exists(ART+n+'.webp') else 'MISSING')
     sys.exit()
 state=json.load(open(H+'finished.json')); bad=0; got=0
 def find(n):
@@ -53,6 +53,5 @@ for n,s in SHOTS.items():
         t=Image.new('L',(mw,mh),0); ImageDraw.Draw(t).rectangle((b[0]*mw,b[1]*mh,b[2]*mw,b[3]*mh),fill=int(255*b[4])); w=Image.fromarray(np.maximum(np.asarray(w),np.asarray(t.filter(ImageFilter.GaussianBlur(9)))))
     Image.merge('RGB',(d,w,g)).save(ART+n+'.map.webp',quality=90,method=5); state['maps'][n]=1
 if not check and got:
-    json.dump(state,open(H+'finished.json','w')); C=json.load(open(H+'crowd.json'))
-    open(MAPS,'w').write('/* written by tools/art: which pictures have a depth/sway/light map, and where the expression patches sit */\nObject.assign(LL.works.magi,'+json.dumps({'maps':{k:1 for k in sorted(state['maps'])},'rects':{k:[round(x,5) for x in v] for k,v in sorted(state['rects'].items())},**C},separators=(',',':'))+');\n')
+    json.dump(state,open(H+'finished.json','w')); open(MAPS,'w').write('/* written by tools/art: which pictures have a depth/sway/light map, and where the expression patches sit */\nObject.assign(LL.works.magi,'+json.dumps({'have':{f[:-5]:1 for f in sorted(os.listdir(ART)) if f.endswith('.webp') and not f.endswith('.map.webp')},'maps':{k:1 for k in sorted(state['maps'])},'rects':{k:[round(x,5) for x in v] for k,v in sorted(state['rects'].items())}},separators=(',',':'))+');\n')
 print(got,'accepted,',bad,'refused'); sys.exit(1 if bad else 0)

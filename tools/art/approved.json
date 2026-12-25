@@ -1,263 +1,129 @@
 {
-"della-bright": {
-"src": "master-della",
-"extend": [
-0.38,
-0
-]
-},
-"jim-face": {
-"src": "master-jim",
-"flip": true,
-"extend": [
-0,
-0.78
-]
-},
-"flat": {
-"src": "flat.1",
-"sway": [
-[
-0.26,
-0.08,
-0.31,
-0.6,
-0.7
-],
-[
-0.37,
-0.08,
-0.43,
-0.6,
-0.7
-],
-[
-0.57,
-0.08,
-0.63,
-0.62,
-0.7
-],
-[
-0.69,
-0.08,
-0.75,
-0.62,
-0.7
-]
-]
-},
-"street": {
-"src": "street.1",
-"w": 2048,
-"smudge": [
-[
-0.7,
-0.09,
-0.94,
-0.24,
-5
-],
-[
-0.54,
-0.21,
-0.7,
-0.31,
-5
-],
-[
-0.42,
-0.29,
-0.55,
-0.38,
-4
-]
-]
-},
-"della-short": {
-"src": "master-short",
-"extend": [
-0.38,
-0
-]
-},
-"short-smile": {
-"over": "della-short",
-"mask": "bright-face"
-},
-"short-dim": {
-"over": "della-short",
-"mask": "bright-face"
-},
-"short-plead": {
-"over": "della-short",
-"mask": "bright-face"
-},
-"short-white": {
-"over": "della-short",
-"mask": "bright-face"
-},
-"short-joy": {
-"over": "della-short",
-"mask": "bright-face"
-},
-"short-tender": {
-"over": "della-short",
-"mask": "bright-face"
-},
-"short-closed": {
-"over": "della-short",
-"mask": "bright-eyes",
-"w": 520
-},
-"bright-tear": {
-"over": "della-bright",
-"mask": "bright-face"
-},
-"bright-spark": {
-"over": "della-bright",
-"mask": "bright-face"
-},
-"bright-closed": {
-"over": "della-bright",
-"mask": "bright-eyes",
-"w": 520
-},
-"jim-speak": {
-"over": "jim-face",
-"mask": "jim-face"
-},
-"jim-gentle": {
-"flip": true,
-"extend": [
-0,
-0.78
-]
-},
-"book-window": {},
-"outside": {},
-"magi": {},
-"yard": {},
-"jim-door": {},
-"velvet": {},
-"table-top": {},
-"combs": {},
-"package": {},
-"two-stand": {},
-"della-count": {},
-"together": {},
-"della-window": {},
-"solomon": {},
-"sheba": {},
-"della-weep": {},
-"della-wait": {},
-"jim-couch": {},
-"palm": {},
-"della-eager": {},
-"shop-hair": {},
-"della-ask": {},
-"della-quick": {},
-"stairs-door": {},
-"shears": {},
-"lock": {},
-"hug": {},
-"della-couch": {},
-"della-shopglow": {},
-"door": {},
-"irons": {},
-"vestibule": {},
-"carpet": {},
-"jacket": {},
-"stairwell": {},
-"shop-toys": {},
-"win-gloves": {},
-"win-clock": {},
-"win-books": {},
-"grocer": {},
-"greens": {},
-"butcher": {},
-"embrace": {},
-"sofronie": {},
-"stove": {},
-"flat-night": {
-"sway": [
-[
-0.26,
-0.08,
-0.31,
-0.6,
-0.5
-],
-[
-0.37,
-0.08,
-0.43,
-0.6,
-0.5
-],
-[
-0.57,
-0.08,
-0.63,
-0.62,
-0.5
-],
-[
-0.69,
-0.08,
-0.75,
-0.62,
-0.5
-]
-],
-"src": "flat-night.0"
-},
-"hair": {
-"sway": [
-[
-0,
-0,
-1,
-1,
-1
-]
-]
-},
-"cascade": {
-"sway": [
-[
-0.25,
-0.2,
-0.75,
-1,
-0.8
-]
-]
-},
-"cascade-tall": {
-"sway": [
-[
-0.2,
-0.15,
-0.8,
-0.9,
-0.8
-]
-]
-},
-"della-glass": {},
-"glass-down": {
-"sway": [
-[
-0.2,
-0.2,
-0.8,
-0.85,
-0.7
-]
-]
-},
-"leather": {
-"map": false
-}
+ "della-bright": {
+  "src": "master-della",
+  "extend": [
+   0.38,
+   0
+  ]
+ },
+ "jim-face": {
+  "src": "master-jim",
+  "flip": true,
+  "extend": [
+   0,
+   0.78
+  ]
+ },
+ "flat": {
+  "src": "flat.1",
+  "sway": [
+   [
+    0.26,
+    0.08,
+    0.31,
+    0.6,
+    0.7
+   ],
+   [
+    0.37,
+    0.08,
+    0.43,
+    0.6,
+    0.7
+   ],
+   [
+    0.57,
+    0.08,
+    0.63,
+    0.62,
+    0.7
+   ],
+   [
+    0.69,
+    0.08,
+    0.75,
+    0.62,
+    0.7
+   ]
+  ]
+ },
+ "street": {
+  "src": "street.1",
+  "w": 2048,
+  "smudge": [
+   [
+    0.7,
+    0.09,
+    0.94,
+    0.24,
+    5
+   ],
+   [
+    0.54,
+    0.21,
+    0.7,
+    0.31,
+    5
+   ],
+   [
+    0.42,
+    0.29,
+    0.55,
+    0.38,
+    4
+   ]
+  ]
+ },
+ "della-short": {
+  "src": "master-short",
+  "extend": [
+   0.38,
+   0
+  ]
+ },
+ "short-dim": {
+  "over": "della-short",
+  "mask": "bright-face"
+ },
+ "short-plead": {
+  "over": "della-short",
+  "mask": "bright-face"
+ },
+ "outside": {},
+ "magi": {},
+ "sofronie": {},
+ "stove": {},
+ "flat-night": {
+  "sway": [
+   [
+    0.26,
+    0.08,
+    0.31,
+    0.6,
+    0.5
+   ],
+   [
+    0.37,
+    0.08,
+    0.43,
+    0.6,
+    0.5
+   ],
+   [
+    0.57,
+    0.08,
+    0.63,
+    0.62,
+    0.5
+   ],
+   [
+    0.69,
+    0.08,
+    0.75,
+    0.62,
+    0.5
+   ]
+  ],
+  "src": "flat-night.0"
+ }
 }

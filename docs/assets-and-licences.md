@@ -26,7 +26,7 @@ Everything was made or run on the build machine. No hosted or metered AI service
 | Enlarging | Real-ESRGAN `realesr-general-x4v3` (BSD-3-Clause), blended with an ordinary enlargement. |
 | Depth maps | Depth Anything V2 Small (Apache-2.0). |
 | Coins, watch, chain, strap | Computed by `tools/art/sculpt.py`. The coin faces are simplified designs, not reproductions of United States coinage. |
-| Snow, frost, steam, cat, card, sign, clock, picture frame, constellations | Drawn in code. |
+| Snow, dust, steam, a tear, Madame's sign | Drawn in code. |
 
 The paintings are machine-assisted. They are not by, and are not presented as by, any historical painter.
 

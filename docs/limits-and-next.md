@@ -2,11 +2,13 @@
 
 ## Known limits
 
+**Seven paintings are still to come.** Existing ones stand in for them, so some passages show the same portrait or room for longer than intended. The list is in `ART_BRIEF.md`.
+
 **The voice is synthetic.** It was directed sentence by sentence and checked word by word, but it is not a human performance. It is the first thing a listener will notice and the first thing worth replacing. See "Replacing the narration" in `architecture.md`.
 
 **Nobody has listened to the sound.** The score, effects and mix were written, rendered and measured (loudness, level under speech, timing), not auditioned by ear. Balance and taste need a human listen.
 
-**The paintings are machine-assisted.** They were painted by a locally run image model from written directions, underpaintings and masks, then selected and retouched. Close portraits of Della share one canvas and are the same face. In group scenes her likeness, and Jim's, is looser. Period detail is plausible, not researched object by object.
+**The paintings are machine-assisted.** They were painted by a locally run image model from written directions, underpaintings and masks, then selected and retouched. Close portraits of Della share one canvas and are the same face. Period detail is plausible, not researched object by object.
 
 **Movement is modest by design.** Depth, breathing, cloth, light and changes of expression. Nobody walks across a room and lips do not move.
 

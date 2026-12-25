@@ -17,13 +17,15 @@ class Player{
   pref(k,v){this.prefs[k]=v;store.set(this.key+'prefs',this.prefs);this.applyPrefs();if(k==='rate')this.clock.setRate(v)}
   setCalm(v,auto){this.calm=v;if(!auto)this.pref('calm',v);else this.applyPrefs()}
   resize(){const r=$('#stage').getBoundingClientRect(); if(!r.width)return; this.cw=r.width;this.ch=r.height; const d=Math.min(devicePixelRatio||1,this.dprMax,2048/Math.max(r.width,1))*this.q; this.d=d; this.W=Math.round(r.width*d);this.H=Math.round(r.height*d); this.portrait=r.height>r.width*1.05; const c=this.over.canvas;c.width=this.W;c.height=this.H;
-    const f=this.portrait?.66:1; this.vp={x:0,y:0,w:this.W,h:Math.round(this.H*f)}; document.body.classList.toggle('portrait',this.portrait)}
+    const f=!this.portrait?1:clamp(1-292/this.ch,.5,.66); document.documentElement.style.setProperty('--art',f*100+'%'); this.vp={x:0,y:0,w:this.W,h:Math.round(this.H*f)}; document.body.classList.toggle('portrait',this.portrait)}
   /* ── scenes ── */
   get scene(){return this.scenes[this.idx]}
   comp(i){ const s=this.scenes[i]; if(!s)return null; let c=this.compiled.get(i); if(!c){c=this.work.scenes[s.id](s.M,this);c.text=LL.Lettering.compile(s.M,c.text||[]);c.cues=(c.cues||[]).map((q,k)=>Object.assign({key:s.id+k},q,{path:this.work.base+'audio/'+q.path}));c.sfx=(c.sfx||[]).map(q=>Object.assign({},q,{path:this.work.base+'audio/'+q.path})).sort((a,b)=>a.at-b.at);this.compiled.set(i,c)} return c}
   art(n){return this.work.base+'art/'+n}
   preload(i){ const c=this.comp(i); if(!c)return Promise.resolve(); const im=(c.pictures||[]).flatMap(n=>this.pic(n)); const p=im.map(x=>this.easel.load(x)); if(this.mixer.ctx){[...c.cues,...c.sfx].forEach(q=>this.mixer.load(q.path));(c.bedList||[]).forEach(b=>this.mixer.load(this.work.base+'audio/'+b))} return Promise.all(p) }
-  pic(n){const m=this.work.maps[n];const a=[this.art(n+'.webp')];if(m)a.push(this.art(n+'.map.webp'));return a}
+  /* a picture that has not been painted yet is stood in for by one that has: [name, camera, extra] */
+  real(q){const w=this.work,s=w.have&&!w.have[q.img]&&w.standin&&w.standin[q.img];if(!s)return q;const z=q.cam?q.cam[2]:1;return Object.assign({},q,{img:s[0],cam:[s[1][0],s[1][1],s[1][2]*(1+(z-1)*.35)],patch:null,breathe:null,lamp:null,sway:0},s[2])}
+  pic(n){const w=this.work;if(w.have&&!w.have[n]){const s=w.standin&&w.standin[n];if(!s)return[];n=s[0]}const m=this.work.maps[n];const a=[this.art(n+'.webp')];if(m)a.push(this.art(n+'.map.webp'));return a}
   voiceURL(i){return this.work.base+'audio/voice-'+this.scenes[i].id+'.mp3'}
   async go(i,t=0,play=this.clock.playing){
     i=clamp(i,0,this.scenes.length-1); this.idx=i; this.letters.clear(); this.last=null; this.fired=t; this.finished=false; this.after=0; this.clock.playing=play; const s=this.scene; this.seen.add(s.id);store.set(this.key+'seen',[...this.seen]); this.comp(i);
@@ -60,7 +62,7 @@ class Player{
       for(let i=0;i<2;i++)this.ptr[i]+=(this.pt[i]-this.ptr[i])*Math.min(1,dt*3);
       const e=this.env(t); this.views={}; this.over.setTransform(1,0,0,1,0,0);this.over.clearRect(0,0,this.W,this.H); let bg=[.07,.055,.045];
       const run=obj?{planes:o=>obj.draw(o,dt),over:o=>obj.over&&obj.over(o,dt),bg:obj.bg}:this.mode==='audio'?this.work.quiet(this,e):c; const g=typeof run.bg==='function'?run.bg(t):run.bg; if(g)bg=g;
-      this.easel.begin(this.W,this.H,bg); this.bgcol=bg; let missing=false; const list=run.planes(e)||[]; for(const q of list){ if(!q)continue; if(q.sprite){this.easel.sprite(q);continue} const im=q.img; q.img=this.art(im+'.webp'); if(this.work.maps[im])q.map=this.art(im+'.map.webp'); if(q.patch&&q.patch.img)q.patch.img=this.art(q.patch.img+'.webp'); q.px=q.px||[this.vp.x,this.vp.y,this.vp.w,this.vp.h]; if(this.calm){q.par=[0,0];q.sway=0;q.breathe=null}
+      this.easel.begin(this.W,this.H,bg); this.bgcol=bg; let missing=false; const list=run.planes(e)||[]; for(let q of list){ if(!q)continue; if(q.sprite){this.easel.sprite(q);continue} q=this.real(q); const im=q.img; q.img=this.art(im+'.webp'); if(this.work.maps[im])q.map=this.art(im+'.map.webp'); if(q.patch&&q.patch.img)q.patch.img=this.art(q.patch.img+'.webp'); q.px=q.px||[this.vp.x,this.vp.y,this.vp.w,this.vp.h]; if(this.calm){q.par=[0,0];q.sway=0;q.breathe=null}
         const ent=this.easel.tex.get(q.img); if(ent&&ent.ok)this.views[im]={U:q.uv||LL.Easel.view(ent.w,ent.h,q.px[2],q.px[3],q.cam||[.5,.5,1]),px:q.px}; if(!this.easel.plane(q,this.tim))missing=true }
       $('#wait').classList.toggle('on',missing&&this.started&&(this.missFor=(this.missFor||0)+dt)>.7); if(!missing)this.missFor=0;
       if(run.over){this.over.save();run.over(e);this.over.restore()}

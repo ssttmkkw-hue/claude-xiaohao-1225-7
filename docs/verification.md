@@ -17,22 +17,28 @@ An independent speech recogniser (Parakeet TDT 0.6b, run locally) transcribed al
 - 2,108 spoken words, 43 differences (2.0 %). All were read. They are number formats ("$1.87" for "one dollar and eighty-seven cents"), names ("sophroni", "dillingaham"), or near-homophones ("gym" for "Jim", "awhile"). Two are worth a human ear: "enfolded" heard as "unfolded", and "chilly" as "chili".
 - Word times: 2,040 word onsets compared with the recogniser's. Median offset −57 ms. Deviation from that median: half within 43 ms, 95 % within 124 ms, worst 303 ms. The recogniser's own time steps are 80 ms, so this confirms word-level highlighting without claiming better than about a tenth of a second.
 
+## The words on the page
+
+`lettering.cjs` sets each of the 128 text blocks on six screens (three phones from 360×640, three wide) and checks that none leaves the screen or touches the controls: all clear. `sweep.cjs` runs the direction at 1,847 moments on a wide and an upright screen: no errors, no missing pictures or sounds.
+
 ## The player
 
 Scripts are in `tools/verify`. All ran in headless Chromium with software graphics.
 
-**Promises the player makes**: `behave.cjs`, 21 checks, all pass, no page errors. They cover: silence before the first touch; pause and resume; next and previous sentence and scene; seeking within and across scenes; a seek rebuilding exactly the picture and lit words that ordinary playing would have reached; changing edition without losing the place; 1.5× speed measured at 1.505× with pitch preserved; the bookmark after a reload; the object theatre opening and returning; glossary and saved words; double-click to hear a sentence; stopping at a scene's end; the ending.
+**Promises the player makes**: `behave.cjs`, 21 checks, all pass, no page errors. They cover: silence before the first touch; pause and resume; next and previous sentence and scene; seeking within and across scenes; a seek rebuilding exactly the picture and lit words that ordinary playing would have reached; changing edition without losing the place; 1.5× speed measured at 1.50× with pitch preserved; the bookmark after a reload; the object theatre opening and returning; glossary and saved words; double-click to hear a sentence; stopping at a scene's end; the ending.
 
 **Bad days**: `hardship.cjs`, eight cases, all kept playing with the words lit.
 
 | Case | Time from "Open the book" to speech |
 |---|---|
-| No pictures arrive | 0.4 s |
-| No narration arrives | 1.9 s, then the text goes on in silence, at reading time |
-| No music or effects | 0.4 s |
-| Every file fails once | 0.9 s |
-| 1.6 Mbit/s, 300 ms latency | 2.3 s |
+| No pictures arrive | 0.5 s |
+| No narration arrives | 3.1 s, then the text goes on in silence, at reading time |
+| No music or effects | 1.4 s |
+| Every file fails once | 1.4 s |
+| 1.6 Mbit/s, 300 ms latency | 3.0 s |
 | No WebGL (canvas renderer) | 0.3 s |
-| Reduced motion | 0.4 s |
-| Graphics context lost and restored | 0.4 s |
+| Reduced motion | 1.4 s |
+| Graphics context lost and restored | 1.6 s |
+
+Three cases ran side by side on a machine without a graphics card, so these times are on the slow side.
 
