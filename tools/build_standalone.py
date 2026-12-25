@@ -12,5 +12,6 @@ def js(m):
     s=rd(m.group(1)).replace('</script','<\\/script')
     if m.group(1).endswith('core.js'): s+="\n(LL=>{const m=new Map();document.querySelectorAll('script[data-path]').forEach(n=>m.set(n.dataset.path,n));LL.embedded=p=>{const n=m.get(p);return n?[n.dataset.type,n.textContent]:null}})(LL);"
     return '<script>'+s+'</script>'
+h=re.sub(r'<link rel="(?:manifest|apple-touch-icon)"[^>]*>','',h)
 h=re.sub(r'<script src="([^"]+)"></script>',js,h); i=h.index('<script>'); h=h[:i]+data+h[i:]
 os.makedirs(R+'/dist',exist_ok=True); o=R+'/dist/the-gift-of-the-magi.html'; open(o,'w',encoding='utf-8').write(h); print(o,round(os.path.getsize(o)/1e6,1),'MB,',len(files),'files inside')

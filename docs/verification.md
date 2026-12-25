@@ -27,6 +27,8 @@ Scripts are in `tools/verify`. All ran in headless Chromium with software graphi
 
 **Promises the player makes**: `behave.cjs`, 21 checks, all pass, no page errors. They cover: silence before the first touch; pause and resume; next and previous sentence and scene; seeking within and across scenes; a seek rebuilding exactly the picture and lit words that ordinary playing would have reached; changing edition without losing the place; 1.5× speed measured at 1.50× with pitch preserved; the bookmark after a reload; the object theatre opening and returning; glossary and saved words; double-click to hear a sentence; stopping at a scene's end; the ending.
 
+**Coming in**: `entering.cjs`, seven cases, all pass. Opening the book fills the screen from the reader's own tap, then locks a phone upright. Tried as a phone (open, only listen, only read), a WeChat-like browser that refuses the lock, an iPhone-like one without full screen, one that refuses everything, and a desktop. The story plays in every case and goes on after leaving full screen. These are imitations in Chromium; real phones and WeChat itself have not been tried.
+
 **Bad days**: `hardship.cjs`, eight cases, all kept playing with the words lit.
 
 | Case | Time from "Open the book" to speech |
