@@ -71,10 +71,10 @@ def quarter(m): eagle(m); m.arc(US,392,-np.pi/2,72,bold=1); m.arc('QUARTER DOLLA
 def half(m): eagle(m); m.arc(US,392,-np.pi/2,72,bold=1); m.arc('HALF DOLLAR',388,np.pi/2,78,inside=True,bold=1)
 coin('cent',cent,(168,98,58),512,wear=.75,patina=.62); coin('cent2',cent,(126,78,50),320,wear=.95,patina=.6); coin('twocent',two,(142,90,54),512,wear=.7)
 coin('nickel',nickel,(172,166,154),512); coin('dime',dime,(190,190,186),512); coin('quarter',quarter,(188,188,184),512); coin('half',half,(194,193,188),640,wear=.55)
-# ── the watch ──
+# ── the first watch, replaced by the paintings that watch.py sets in place: made only when asked for by name ──
 S=1024; Y,X=np.mgrid[0:S,0:S]; cx=(X-S/2+.5)/S*1000; cy=(Y-S/2+.5)/S*1000; rr=np.hypot(cx,cy); th=np.arctan2(cy,cx); GOLD=(206,150,66)
 def dome(r): return np.sqrt(np.clip(1-(rr/r)**2,0,1))
-if not only or 'watch-lid' in only:
+if 'watch-lid' in only:
     g=.5+.5*np.sin(th*72+1.5*np.sin(rr*.075)*2.2); g2=0*rr; ann=np.clip((rr-190)*.08,0,1)*np.clip((430-rr)*.08,0,1); h=.55*dome(620)*1.2+ann*.085*g
     m=M(); wreath(m,r=172,n=10,l=70,w=24,cx=500,cy=500,berries=True); m.ring(500,500,205,7).ring(500,500,438,9).ring(500,500,118,4)
     e=M(); 
@@ -82,7 +82,7 @@ if not only or 'watch-lid' in only:
         for sd in(-1,1): e.leaf(500,500,90,20,-np.pi/2+sd*(.35+i*.55)); e.leaf(500,500,90,20,np.pi/2+sd*(.35+i*.55))
     h=h+relief(m,2,6)*.32-relief(e,1.5,3)*.16+relief(M().ring(500,500,478,30),5,9)*.5; save('watch-lid',h,GOLD,disc_alpha(480),strength=8,wear=.8,patina=.45,size=900)
     h=.5*dome(640)*1.1+relief(M().ring(500,500,478,34),5,9)*.6+relief(M().ring(500,500,430,5),1.5,3)*.2; save('watch-inner',h,(222,170,84),disc_alpha(480),strength=8,wear=.55,patina=.35,size=700)
-if not only or 'watch-body' in only:
+if 'watch-body' in only:
     h=relief(M().ring(500,500,480,44),6,14)*1.0+relief(M().ring(500,500,428,14),3,5)*.5; sub=M().ring(500,705,92,3)
     d=Image.new('RGB',(S,S),(244,238,222)); q=ImageDraw.Draw(d); k=S/1000; ink=(34,30,34)
     f=font(int(98*k),'sorts-mill-goudy-latin-400-normal')
@@ -99,7 +99,7 @@ if not only or 'watch-body' in only:
     crack=Image.new('L',(S,S),0); c=ImageDraw.Draw(crack); p=[(700,320),(668,372),(676,420),(640,470),(628,540)]; c.line([(a*k,b*k) for a,b in p],fill=130,width=1); dial*=1-.35*(np.asarray(crack)/255)[...,None]
     def tone(col,_): shade=(1-.20*np.clip((rr-300)/118,0,1)**2)[...,None]; return col*(1-inn)+dial*shade*inn
     save('watch-body',h*(1-inn[...,0]*.98),GOLD,disc_alpha(496),strength=9,wear=.6,patina=.4,tone=tone,size=1000,q=90,still=np.clip((424-rr)*.5,0,1))
-if not only or 'watch-crown' in only:
+if 'watch-crown' in only:
     m=M(); m.d.rounded_rectangle(m.p(420,560,580,760),24*m.k,fill=255); h=relief(m,6,22)*.9; g=M()
     for i in range(12): g.d.rectangle(g.p(424+i*13,566,430+i*13,752),fill=255)
     m2=M(); m2.d.rectangle(m2.p(456,740,544,900),fill=255); b=M().ring(500,340,215,46); h=np.maximum(h,relief(m2,8,24)*.7)-relief(g,1.5,2)*.14; h=np.maximum(h,relief(b,8,16)*1.0); al=np.clip(np.maximum.reduce([m.a(),m2.a(),b.a()]),0,1); save('watch-crown',h,GOLD,gf(al,1),strength=8,wear=.5,patina=.4,size=360)

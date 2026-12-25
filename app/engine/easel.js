@@ -80,8 +80,8 @@ class Easel{
     let e=this.tex.get(src); if(e){e.used=this.tick;return e.ready}
     e={used:this.tick,ok:false}; this.tex.set(src,e);
     e.ready=LL.blob(src).then(async b=>{
-      let bm=await createImageBitmap(b,{premultiplyAlpha:'none'}); const lim=max||this.max; e.w=bm.width;e.h=bm.height;
-      if(bm.width>lim*1.15){const s=await createImageBitmap(b,{premultiplyAlpha:'none',resizeWidth:lim,resizeHeight:Math.round(lim*bm.height/bm.width),resizeQuality:'high'});bm.close();bm=s}
+      let bm=await createImageBitmap(b,{premultiplyAlpha:'premultiply'}); const lim=max||this.max; e.w=bm.width;e.h=bm.height;
+      if(bm.width>lim*1.15){const s=await createImageBitmap(b,{premultiplyAlpha:'premultiply',resizeWidth:lim,resizeHeight:Math.round(lim*bm.height/bm.width),resizeQuality:'high'});bm.close();bm=s}
       if(this.gl){const g=this.gl;e.t=g.createTexture();g.bindTexture(g.TEXTURE_2D,e.t);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,bm);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
         g.generateMipmap(g.TEXTURE_2D);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);bm.close()}
       else e.bm=bm;
