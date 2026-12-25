@@ -24,7 +24,7 @@ class Player{
   art(n){return this.work.base+'art/'+n}
   preload(i){ const c=this.comp(i); if(!c)return Promise.resolve(); const im=(c.pictures||[]).flatMap(n=>this.pic(n)); const p=im.map(x=>this.easel.load(x)); if(this.mixer.ctx){[...c.cues,...c.sfx].forEach(q=>this.mixer.load(q.path));(c.bedList||[]).forEach(b=>this.mixer.load(this.work.base+'audio/'+b))} return Promise.all(p) }
   /* a picture that has not been painted yet is stood in for by one that has: [name, camera, extra] */
-  real(q){const w=this.work,s=w.have&&!w.have[q.img]&&w.standin&&w.standin[q.img];if(!s)return q;const z=q.cam?q.cam[2]:1;return Object.assign({},q,{img:s[0],cam:[s[1][0],s[1][1],s[1][2]*(1+(z-1)*.35)],patch:null,breathe:null,lamp:null,sway:0},s[2])}
+  real(q){const w=this.work,s=w.have&&!w.have[q.img]&&w.standin&&w.standin[q.img];if(!s)return q;const z=q.cam?q.cam[2]:1;return Object.assign({},q,{img:s[0],cam:[this.portrait&&s[1][3]||s[1][0],s[1][1],s[1][2]*(1+(z-1)*.35)],patch:null,breathe:null,lamp:null,sway:0},s[2])}
   pic(n){const w=this.work;if(w.have&&!w.have[n]){const s=w.standin&&w.standin[n];if(!s)return[];n=s[0]}const m=this.work.maps[n];const a=[this.art(n+'.webp')];if(m)a.push(this.art(n+'.map.webp'));return a}
   voiceURL(i){return this.work.base+'audio/voice-'+this.scenes[i].id+'.mp3'}
   async go(i,t=0,play=this.clock.playing){

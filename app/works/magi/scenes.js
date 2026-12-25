@@ -7,7 +7,7 @@ const amber=[1.02,1,.14,1.03],cold=[.66,.90,-.14,1.04],grey=[.72,.94,-.10,1.03];
 /* where a face stands on its wide canvas, and the camera that leaves room beside it for words: D Della, J Jim; [wide, upright] */
 const D=(z,y=.46)=>[[.571-.13/z,y,z],[.571,y,z]],J=(z,y=.42)=>[[.281+.15/z,y,z],[.290,y,z]];
 /* pictures whose figure stands to one side: where an upright screen should look */
-const FIG={'della-count':.62,'della-window':.62,cascade:.62,'jim-door':.36,combs:.68};
+const FIG={'della-count':.62,'della-window':.65,'della-glass':.62,'della-long':.62,'della-tear':.62,'della-shop':.62,'della-curls':.62,'della-wait':.62,'della-gift':.62,cascade:.62,'jim-door':.36,combs:.68};
 /* one picture, held: from one framing to another, very slowly */
 const hold=(at,img,A,B,len,o={})=>{const w=Array.isArray(A[0]);return Object.assign({at,img,x:2,vig:.35,cam:[[0,w?A[0]:A],[len,w?B[0]:B]],pcam:o.up?[[0,o.up[0]],[len,o.up[1]]]:w?[[0,A[1]],[len,B[1]]]:FIG[img]?[[0,[FIG[img],A[1],1]],[len,[FIG[img],B[1],1.08]]]:null},o)};
 const breath=[.55,.9,.3,.004];
@@ -54,38 +54,37 @@ S.flat=(T,pl)=>{const v=T.s('p4s1')-1.2,hg=T.s('p4s5')-.5;
    hot:[{obj:'room',label:'Look about the room',xy:[pl.portrait?.5:.84,.09],at:3,to:v}]}};
 
 /* ═══ III. Della at the window; then the one warm thought ═══ */
-S.window=(T,pl)=>{const y=T.s('p5s2')+.9,her=T.s('p5s9')-.3,wrm=t=>ramp(t,her,her+3.5);
-  return{pictures:['della-window','jim-face'],bedList:['wind.mp3','room.mp3'],
-   planes(e){const t=e.t;return shots(e,[hold(0,'della-window',[.5,.47,1.03],[.53,.43,1.16],her,{grade:[.70,.93,-.16,1.03],breathe:[.45,.6,.25,.004]}),jim(her,1.02,1.12,T.dur-her,{x:3,grade:[.95,1,.12,1.02]})])},
+S.window=(T,pl)=>{const y=T.s('p5s2')+.9,her=T.s('p5s9')-.3,fine=T.s('p5s11')-.5,wrm=t=>ramp(t,her,her+3.5);
+  return{pictures:['della-window','della-bright','jim-face'],bedList:['wind.mp3','room.mp3'],
+   planes(e){const t=e.t;return shots(e,[hold(0,'della-window',[.5,.47,1.03],[.53,.43,1.16],her,{grade:[.88,.97,-.06,1.03],breathe:[.62,.6,.25,.004]}),long(her,1.02,1.08,fine-her,{x:2.6,grade:[.98,1,.08,1.02]}),jim(fine,1.02,1.12,T.dur-fine,{x:2.2,grade:[.95,1,.12,1.02]})])},
    over(e){const t=e.t,V=e.vp,g=e.ctx;fx.snow(e,{amt:.35,wind:.2,a:.45*(1-wrm(t))})},
-   text:[{ids:['p5s1'],cls:'',tail:.3},{ids:['p5s2'],cls:'',tail:1.6},{from:'p5s3',to:'p5s4',cls:'',tail:.4},{from:'p5s5',to:'p5s7',cls:'',tail:.5},{ids:['p5s8'],cls:'',tail:.1},{ids:['p5s9'],cls:'r',lead:.15,tail:.5},{from:'p5s10',to:'p5s11',cls:'r',tail:1.7}],
+   text:[{ids:['p5s1'],cls:'',tail:.3},{ids:['p5s2'],cls:'',tail:1.6},{from:'p5s3',to:'p5s4',cls:'',tail:.4},{from:'p5s5',to:'p5s7',cls:'',tail:.5},{ids:['p5s8'],cls:'',tail:.1},{ids:['p5s9'],cls:'',lead:.15,tail:.5},{ids:['p5s10'],cls:'',tail:.1},{ids:['p5s11'],cls:'r',tail:1.7}],
    beds:t=>({'wind.mp3':lerp(.35,1,ramp(t,y,y+2))*(1-.45*wrm(t)),'room.mp3':.4}),cues:[{path:'herjim.mp3',at:T.s('p5s9')+.25,len:14,gain:.8}],sfx:[{at:.4,path:'cloth.mp3',gain:.5}],
    hot:[]}};
 
 /* ═══ IV. The pier-glass ═══ */
 S.glass=(T,pl)=>{const wh=T.s('p7s1')-.15,dn=T.s('p7s3')-.35,hair=T.w('p7s3','fall')-.35;
-  return{pictures:['flat','della-bright','cascade'],bedList:['room.mp3','wind.mp3'],
-   planes(e){const t=e.t;return shots(e,[hold(0,'flat',[.49,.44,1.35],[.50,.38,1.75],wh,{up:[[.5,.45,1.06],[.5,.42,1.2]],sway:.6,grade:[.85,.86,-.10,1.02]}),long(wh,1.18,1.06,hair-wh),hold(hair,'cascade',[.5,.32,1.24],[.5,.44,1.12],T.dur-hair,{x:2.4,grade:[1,1,.04,1.03],sway:.8})])},
+  return{pictures:['flat','della-glass','della-long'],bedList:['room.mp3','wind.mp3'],
+   planes(e){const t=e.t;return shots(e,[hold(0,'flat',[.49,.44,1.35],[.50,.38,1.75],wh,{up:[[.5,.45,1.06],[.5,.42,1.2]],sway:.6,grade:[.85,.86,-.10,1.02]}),hold(wh,'della-glass',[.5,.46,1.12],[.5,.46,1.03],hair-wh,{x:1.6,breathe:[.5,.75,.25,.003]}),hold(hair,'della-long',[.5,.40,1.18],[.5,.46,1.10],T.dur-hair,{x:2.4,grade:[1,1,.04,1.03],sway:.8})])},
    text:[{from:'p6s1',to:'p6s2',cls:'c',tail:.3},{ids:['p6s3'],cls:'c',tail:.4},{ids:['p6s4'],cls:'c',tail:1.0},{ids:['p7s1'],cls:'',lead:.1,tail:.2},{ids:['p7s2'],cls:'',tail:.5},{ids:['p7s3'],cls:'',tail:2.8}],
    beds:t=>({'room.mp3':.7,'wind.mp3':.3}),cues:[{path:'glass.mp3',at:hair-11.05,len:19,gain:.85}],sfx:[{at:wh,path:'cloth2.mp3',gain:.5},{at:hair+.1,path:'hair.mp3',gain:.9}],
    hot:[]}};
 
 /* ═══ V. Two possessions ═══ */
 S.possessions=(T,pl)=>{const w=T.s('p8s2')-.7,op=T.w('p8s2','gold')-.2,h=T.s('p8s3')-.8;const tm=e=>(14*60+20)*60+e.t;
-  return{pictures:['velvet','cascade'],bedList:['watch.mp3','room.mp3'],
+  return{pictures:['velvet','della-long'],bedList:['watch.mp3','room.mp3'],
    planes(e){const t=e.t;const q=[],V=e.vp;
      if(t<h+2.4){const R=Math.min(V.w*(e.portrait?.27:.17),V.h*(e.portrait?.19:.28)),k=ramp(t,op,op+1.4);q.push(cloth(e,1),...P.watch(e,V.x+V.w*.5+R*.55*k,V.y+V.h*(e.portrait?.5:.48),R,{open:k,time:tm(e),light:P.lamp(e,.25,.10),a:ramp(t,.4,2.2)*(1-ramp(t,h,h+1))}))}
-     if(t>h)q.push(...shots(e,[hold(h,'cascade',[.5,.36,1.22],[.5,.56,1.12],T.dur-h,{first:true,sway:1.2,glow:.25,grade:[1.03,1.02,.08,1.03]})])); return q},
+     if(t>h)q.push(...shots(e,[hold(h,'della-long',[.5,.46,1.02],[.5,.44,1.16],T.dur-h,{first:true,sway:1.2,glow:.25,grade:[1.03,1.02,.08,1.03]})])); return q},
    over(e){const t=e.t,V=e.vp,g=e.ctx;P.drawHands(e)},
    text:[{ids:['p8s1'],cls:'c',tail:.6},{ids:['p8s2'],cls:'c',tail:.7,lead:.3},{ids:['p8s3'],cls:'',tail:.6},{ids:['p8s4'],cls:'',tail:.5},{ids:['p8s5'],cls:'',tail:1.6}],
    beds:t=>({'watch.mp3':pulse(t,w-.5,h+1,1,1.4)*.9,'room.mp3':.4}),cues:[{path:'possessions.mp3',at:T.s('p8s4')-18.9,len:34,gain:.7}],sfx:[{at:op,path:'case-open.mp3',gain:.8,pan:-.2}],
    hot:[{obj:'watch',label:'Open the watch',xy:[pl.portrait?.5:.84,.09],at:op+1.4,to:h-.4}]}};
 
-/* ═══ VI. The cascade, and one tear ═══ */
-S.cascade=(T,pl)=>{const up=T.s('p9s3')-.4,tr=T.s('p9s4')-.5,tear=T.w('p9s4','tear')-.2,sp=T.w('p9s4','splashed');
-  return{pictures:['cascade','della-bright'],bedList:['room.mp3'],
-   planes(e){const t=e.t;return shots(e,[hold(0,'cascade',[.5,.28,1.30],[.5,.60,1.12],up,{sway:1.4,glow:.3,grade:[1.05,1.02,.10,1.03]}),long(up,1.04,1.20,T.dur-up,{grade:[.74,.92,-.08,1.03]})])},
-   over(e){const t=e.t,V=e.vp,g=e.ctx;const d=ramp(t,tear,sp,lin);if(d>0&&t<sp+.8){const a=e.uv2px('della-bright',.615,.446),b=e.uv2px('della-bright',.609,.625);if(a){const y=lerp(a[1],b[1],easeIn(d)),x=lerp(a[0],b[0],d)+Math.sin(d*5)*3*e.d,r=V.h*.008;g.save();g.globalAlpha=.7*(1-ramp(t,sp,sp+.7));const l=g.createLinearGradient(0,a[1],0,y);l.addColorStop(0,'rgba(255,250,240,0)');l.addColorStop(1,'rgba(255,250,240,.35)');g.strokeStyle=l;g.lineWidth=r*.7;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(x,y);g.stroke();const q=g.createRadialGradient(x-r*.3,y-r*.3,0,x,y,r*1.3);q.addColorStop(0,'rgba(255,255,255,.95)');q.addColorStop(.5,'rgba(230,225,220,.45)');q.addColorStop(1,'rgba(90,60,50,.35)');g.fillStyle=q;g.beginPath();g.ellipse(x,y,r*.8,r*1.15,0,0,TAU);g.fill();g.restore()}}},
+/* ═══ VI. The cascade, and one tear (painted, so it stays with the face) ═══ */
+S.cascade=(T,pl)=>{const up=T.s('p9s3')-.4,tr=T.s('p9s4')-.5,sp=T.w('p9s4','splashed');
+  return{pictures:['cascade','della-tear'],bedList:['room.mp3'],
+   planes(e){const t=e.t;return shots(e,[hold(0,'cascade',[.5,.28,1.30],[.5,.60,1.12],up,{sway:1.4,glow:.3,grade:[1.05,1.02,.10,1.03]}),hold(up,'della-tear',[.5,.46,1.03],[.52,.42,1.16],T.dur-up,{x:1.8,breathe:[.5,.75,.25,.003]})])},
    text:[{ids:['p9s1'],cls:'',tail:.6},{ids:['p9s2'],cls:'',tail:.7},{ids:['p9s3'],cls:'',tail:.4},{ids:['p9s4'],cls:'',tail:2.0}],
    beds:t=>({'room.mp3':.6}),cues:[{path:'cascade.mp3',at:.1,len:tr-.6,gain:.95,fade:1.0}],sfx:[{at:up,path:'cloth.mp3',gain:.7},{at:up+.9,path:'cloth.mp3',gain:.5,rate:1.15},{at:sp,path:'tear-drop.mp3',gain:.8},{at:sp+1.25,path:'tear-drop.mp3',gain:.55,rate:1.08}]}};
 
@@ -100,10 +99,10 @@ S.eve=(T,pl)=>{const j=T.w('p10s1','jacket;')-.7,hat=T.w('p10s1','hat.')-.8,st=T
    hot:[]}};
 
 /* ═══ VIII. Madame Sofronie ═══ */
-S.sofronie=(T,pl)=>{const up=T.s('p11s2')-.3,mad=T.s('p11s3')-.5,A=T.s('p12s1')-.45,B=T.s('p13s1')-.35,down=T.s('p14s1')-.25,lift=T.s('p14s2')-.9,quick=T.s('p15s1')-.35,H=T.s('shears'),sn=[H+1.0,H+2.05,H+3.3],floor=H+7.4,after=H+8.2;
-  return{pictures:['street','sofronie','della-bright','cascade','della-short'],bedList:['room.mp3','street.mp3'],
-   planes(e){const t=e.t;const list=[hold(0,'street',[.70,.50,1.5],[.74,.50,1.62],mad,{up:[[.7,.5,1.2],[.74,.5,1.26]],grade:[.55,.75,-.05,1.02],glow:.3,vig:.6}),hold(mad,'sofronie',[.5,.42,1.02],[.5,.38,1.10],8,{x:1.6,grade:[.66,1,-.14,1.05],breathe:[.5,.8,.35,.003]}),long(A,1.10,1.16,6,{x:.9,grade:cold}),hold(B,'sofronie',[.5,.38,1.08],[.5,.36,1.18],10,{x:.9,grade:[.62,1,-.16,1.06],breathe:[.5,.8,.35,.003]}),
-        hold(down,'cascade',[.5,.30,1.26],[.5,.52,1.18],lift-down,{x:1.2,sway:1.2,grade:[.92,.95,-.04,1.05]}),hold(lift,'sofronie',[.5,.36,1.16],[.5,.36,1.22],6,{x:1.2,grade:[.60,1,-.18,1.06]}),long(quick,1.24,1.32,4,{x:.8,grade:cold})];
+S.sofronie=(T,pl)=>{const up=T.s('p11s2')-.3,mad=T.s('p11s3')-.5,down=T.s('p14s1')-.25,lift=T.s('p14s2')-.9,quick=T.s('p15s1')-.35,H=T.s('shears'),sn=[H+1.0,H+2.05,H+3.3],floor=H+7.4,after=H+8.2;
+  return{pictures:['street','sofronie','della-shop','della-short'],bedList:['room.mp3','street.mp3'],
+   planes(e){const t=e.t;const list=[hold(0,'street',[.70,.50,1.5],[.74,.50,1.62],mad,{up:[[.7,.5,1.2],[.74,.5,1.26]],grade:[.55,.75,-.05,1.02],glow:.3,vig:.6}),hold(mad,'sofronie',[.5,.42,1.02],[.5,.36,1.16],down-mad,{x:1.6,grade:[.66,1,-.14,1.05],breathe:[.5,.8,.35,.003]}),
+        hold(down,'della-shop',[.5,.46,1.02],[.5,.46,1.06],lift-down,{x:1.2,sway:1.2,grade:[.92,.97,-.04,1.04]}),hold(lift,'sofronie',[.5,.36,1.16],[.5,.36,1.22],6,{x:1.2,grade:[.60,1,-.18,1.06]}),hold(quick,'della-shop',[.52,.42,1.16],[.54,.40,1.28],after-quick,{x:.8,grade:cold})];
      const q=t<after+3.4?shots(e,list):[];if(t>H-.1&&t<after+3.4){const d=ramp(t,H-.1,H+1.4);q.forEach(p=>{const g=p.grade||[1,1,0,1];p.grade=[g[0]*(1-.74*d),g[1]*(1-.5*d),g[2],g[3]]})}
      if(t>after)q.push(...shots(e,[della(after,1.05,1.14,T.dur-after,{first:true,x:3.2,grade:[.64,.92,-.14,1.04]})])); return q},
    over(e){const t=e.t,V=e.vp,g=e.ctx;const k=1-ramp(t,mad-.8,mad+.2);if(k>0){const w=Math.min(V.w*(e.portrait?.84:.44),V.h*.86),h=w*.40,x=V.x+V.w*(e.portrait?.5:.285),y=V.y+V.h*(e.portrait?.30:.36);g.save();g.globalAlpha=k*ramp(t,-.2,.5);g.translate(x,y-h*.7);g.rotate(e.calm?0:Math.sin(e.tim*.9)*.012);g.strokeStyle='#2a1f16';g.lineWidth=h*.02;for(const s of[-1,1]){g.beginPath();g.moveTo(s*w*.36,-h*.9);g.lineTo(s*w*.36,h*.12);g.stroke()}
@@ -130,8 +129,8 @@ S.wings=(T,pl)=>{const stop=T.w('p16s2','Forget')-.05,ran=T.s('p16s3')-.15,fnd=T
 
 /* ═══ X. Seven o'clock: the same room by lamplight, waiting ═══ */
 S.seven=(T,pl)=>{const ir=T.s('p18s2')-.5,cu=T.s('p19s1')+1.0,st=T.s('p21s1')-1.4,ck=T.s('p22s1')-.5,wt=T.s('p22s2')-.6,ch=T.w('p22s2','chain')-1.2,wh=T.w('p22s3','white')-.8;
-  return{pictures:['flat-night','della-short','stove'],bedList:['room.mp3','clock.mp3','stove.mp3','night.mp3'],
-   planes(e){const t=e.t;return shots(e,[hold(0,'flat-night',[.48,.5,1.04],[.42,.54,1.18],cu,{up:[[.35,.5,1],[.5,.5,1.05]],glow:.6,sway:.5,grade:amber}),della(cu,1.16,1.06,st-cu),hold(st,'stove',[.5,.5,1.04],[.48,.48,1.18],ck-st,{glow:.5,grade:amber}),hold(ck,'flat-night',[.42,.54,1.12],[.60,.52,1.24],wh-ck,{up:[[.4,.5,1.02],[.68,.5,1.06]],glow:.6,sway:.5,vig:.45,grade:amber}),della(wh,1.14,1.32,T.dur-wh,{fx:()=>({grade:[lerp(1,.84,ramp(t,wh+.5,wh+2)),.98,lerp(.1,0,ramp(t,wh+.5,wh+2)),1.04]})})])},
+  return{pictures:['flat-night','della-curls','stove','della-wait'],bedList:['room.mp3','clock.mp3','stove.mp3','night.mp3'],
+   planes(e){const t=e.t;return shots(e,[hold(0,'flat-night',[.48,.5,1.04],[.42,.54,1.18],cu,{up:[[.35,.5,1],[.5,.5,1.05]],glow:.6,sway:.5,grade:amber}),hold(cu,'della-curls',[.5,.46,1.03],[.52,.44,1.14],st-cu,{x:1.6,grade:amber,breathe:[.5,.75,.25,.003]}),hold(st,'stove',[.5,.5,1.04],[.48,.48,1.18],ck-st,{glow:.5,grade:amber}),hold(ck,'flat-night',[.42,.54,1.12],[.60,.52,1.24],wh-ck,{up:[[.4,.5,1.02],[.68,.5,1.06]],glow:.6,sway:.5,vig:.45,grade:amber}),hold(wh,'della-wait',[.5,.46,1.03],[.53,.42,1.20],T.dur-wh,{x:1.6,breathe:[.5,.75,.25,.003],fx:()=>({grade:[lerp(1,.84,ramp(t,wh+.5,wh+2)),.98,lerp(.1,0,ramp(t,wh+.5,wh+2)),1.04]})})])},
    over(e){const t=e.t,V=e.vp,g=e.ctx;if(t<cu)fx.dust(e,{n:14,a:.16});if(t>st&&t<ck+.4)fx.steam(e,V.x+V.w*.38,V.y+V.h*.38,V.h*.42,.4*pulse(t,st,ck+.3,1.4,.8))},
    text:[{ids:['p18s1'],cls:'c',tail:.1},{ids:['p18s2'],cls:'c',tail:.1},{ids:['p18s3'],cls:'c',tail:.3},{ids:['p19s1'],cls:'',tail:.2},{ids:['p19s2'],cls:'',tail:.6},speech('p20s1','della',{side:'',tail:.2}),speech('p20s2','della',{side:'',tail:.5}),{ids:['p21s1'],cls:'c',tail:.5},{ids:['p22s1'],cls:'c',tail:.3},{ids:['p22s2'],cls:'c',tail:.5},{ids:['p22s3'],cls:'',tail:.7},{ids:['p22s4'],cls:'',tail:2.2,mount:n=>{let on=false;n.querySelectorAll('.w').forEach(w=>{if(/Please/.test(w.textContent)){on=true;w.before(document.createElement('br'))}if(on)w.style.cssText='font-style:italic'})}}],
    beds:t=>({'room.mp3':.55,'clock.mp3':.45*ramp(t,0,2)+.4*ramp(t,ck,ck+1),'stove.mp3':.7*ramp(t,st,st+1)*(1-.5*ramp(t,wt,wt+1)),'night.mp3':.35}),cues:[{path:'prayer.mp3',at:T.w('p22s4','whispered')+.35,len:10,gain:.8}],
@@ -160,8 +159,8 @@ S.combs=(T,pl)=>{const look=T.w('p32s3','regard')-.3,H=T.s('tenseconds'),back=T.
 
 /* ═══ XIII. Give me your watch ═══ */
 S.watch=(T,pl)=>{const pm=T.s('p39s2')-.5,dy=T.s('p40s1')-.5,gv=T.s('p40s4')-.5,ch=T.s('p41s1')-.6,sd=T.s('p42s3')-.5,so=T.w('p42s3','sold')+.12,tg=T.e('p42s3')+1.7;
-  return{pictures:['della-short','velvet','jim-face','together'],bedList:['room.mp3','watch.mp3','stove.mp3','night.mp3'],
-   planes(e){const t=e.t;const V=e.vp,q=shots(e,[della(0,1.04,1.14,pm),Object.assign(hold(pm,'velvet',[.5,.5,1.08],[.5,.5,1.12],dy-pm),{vig:.8,lamp:[.42,.28,.75,.75],amb:[.22,.21,.26],grade:amber}),della(dy,1.06,1.18,ch-dy),jim(ch,1.03,1.16,sd-ch,{x:1.8,grade:amber}),Object.assign(hold(sd,'velvet',[.5,.5,1.08],[.5,.5,1.12],8),{vig:.85,lamp:[.42,.3,.65,.7],amb:[.18,.18,.24],grade:[.8,.7,.05,1.02]}),hold(tg,'together',[.5,.47,1.14],[.5,.5,1.02],T.dur-tg,{x:3,glow:.5,grade:[1.02,1,.16,1.02],breathe:[.5,.6,.3,.004]})]);
+  return{pictures:['della-gift','velvet','jim-face','together'],bedList:['room.mp3','watch.mp3','stove.mp3','night.mp3'],
+   planes(e){const t=e.t;const V=e.vp,q=shots(e,[hold(0,'della-gift',[.5,.46,1.02],[.5,.45,1.10],pm,{grade:amber,breathe:[.5,.7,.25,.003]}),Object.assign(hold(pm,'velvet',[.5,.5,1.08],[.5,.5,1.12],dy-pm),{vig:.8,lamp:[.42,.28,.75,.75],amb:[.22,.21,.26],grade:amber}),hold(dy,'della-gift',[.5,.45,1.06],[.52,.43,1.18],ch-dy,{x:1.4,grade:amber,breathe:[.5,.7,.25,.003]}),jim(ch,1.03,1.16,sd-ch,{x:1.8,grade:amber}),Object.assign(hold(sd,'velvet',[.5,.5,1.08],[.5,.5,1.12],8),{vig:.85,lamp:[.42,.3,.65,.7],amb:[.18,.18,.24],grade:[.8,.7,.05,1.02]}),hold(tg,'together',[.5,.47,1.14],[.5,.5,1.02],T.dur-tg,{x:3,glow:.5,grade:[1.02,1,.16,1.02],breathe:[.5,.6,.3,.004]})]);
      const c=pulse(t,pm+.4,dy+.8,1,1);if(c>0)q.push(...P.fob(u=>[V.x+V.w*(e.portrait?lerp(.2,.8,u):lerp(.30,.70,u)),V.y+V.h*(.44+.07*Math.sin(u*TAU*1.05))],V.h*.028,{a:c,light:[lerp(.1,.9,ramp(t,pm,dy,lin))*e.W,V.h*.08],gloss:.95,lc:[1.2,1.14,1.02],ends:true}));
      if(t>sd&&t<tg){const R=Math.min(V.h*.24,V.w*.24);q.push(...P.watch(e,V.x+V.w*.5+R*.25,V.y+V.h*.46,R,{open:1,time:(19*60+22)*60+Math.min(t,so),light:P.lamp(e,.35,0),a:ramp(t,sd,sd+1)*(1-ramp(t,so,so+2))}))} return q},
    over(e){const t=e.t,V=e.vp,g=e.ctx;P.drawHands(e)},

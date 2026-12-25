@@ -34,25 +34,34 @@ const P=W.props={
 /* ── audiobook edition: one lit window and the snow ── */
 W.quiet=(p,e)=>({bg:[.05,.06,.09],planes:()=>[{img:'outside',cam:[.5+.02*Math.sin(e.tim*.03),.45,1.12],par:e.par(.8),focus:.4,glow:.35,grade:[.9,.72,-.1,1.02],px:[0,0,e.W,e.H],vig:.6}],over:e=>{const v=e.vp;e.vp={x:0,y:0,w:e.W,h:e.H};LL.fx.snow(e,{amt:.55,wind:.12,a:.8});LL.fx.gradient(e,[[0,'rgba(10,9,14,0)'],[.45,'rgba(10,9,14,.1)'],[1,'rgba(10,9,14,.88)']]);e.vp=v}});
 /* Two grounds are not paintings at all: a dark cloth and a dark table, made by throwing the lamplit room out of focus.
-   For the rest, until a picture is delivered, one that exists takes its place, framed to suit the moment. */
+   For the rest, until a picture is delivered, one that exists takes its place, framed to suit the moment: [picture, [x, y, zoom, x on an upright screen], look]. */
 W.standin={'table-top':['flat-night',[.36,.80,3.2],{soft:7,grade:[.42,.55,.04,1.02]}],velvet:['flat-night',[.47,.30,3.2],{soft:9,grade:[.30,.55,-.12,1.02]}],
- 'della-count':['della-bright',[.48,.46,1.1],{grade:[.74,.90,-.10,1.03]}],'della-window':['flat',[.36,.36,1.5]],cascade:['della-bright',[.50,.46,1.05]],'jim-door':['jim-face',[.36,.42,1.02]],
- embrace:['flat-night',[.36,.55,1.35]],combs:['della-short',[.47,.46,1.12]],together:['flat-night',[.34,.56,1.2]]};
+ 'della-count':['della-bright',[.48,.46,1.1,.57],{grade:[.74,.90,-.10,1.03]}],'della-window':['flat',[.36,.36,1.5]],
+ 'della-glass':['della-bright',[.50,.46,1.12,.57],{grade:[.80,.94,-.06,1.03]}],'della-long':['della-bright',[.51,.46,1.02,.57],{grade:[1,1,.06,1.03]}],cascade:['della-window',[.62,.40,1.35],{grade:[.95,.90,.14,1.03]}],'della-tear':['della-window',[.63,.32,1.75],{grade:[.80,.88,-.06,1.03]}],'della-shop':['della-bright',[.51,.46,1.16,.57],{grade:[.66,.90,-.14,1.04]}],
+ 'della-curls':['della-short',[.50,.46,1.05,.57]],'della-wait':['della-short',[.51,.46,1.16,.57]],'della-gift':['della-short',[.50,.46,1.05,.57]],'jim-door':['jim-face',[.36,.42,1.02]],
+ embrace:['flat-night',[.36,.55,1.35]],combs:['della-short',[.47,.46,1.12,.57]],together:['flat-night',[.34,.56,1.2]]};
 W.gallery={
  /* looked up when asked, so that only pictures that exist are hung */
  get plates(){return[
   {img:'della-count',scene:'coins',title:'Three times Della counted it',line:'Winter light, a bare table.'},
   {img:'flat',scene:'flat',title:'A furnished flat at $8 per week',line:'The pier-glass hangs between the windows.'},
   {img:'della-window',scene:'window',title:'At the window',line:'A grey backyard, and nothing to buy a present with.'},
-  {img:'della-bright',scene:'glass',title:'Della',line:'The portrait every later likeness was painted from.'},
+  {img:'della-bright',scene:'window',title:'Della',line:'The portrait every later likeness was painted from.'},
+  {img:'della-glass',scene:'glass',title:'Before the pier-glass',line:'Her eyes were shining brilliantly.'},
+  {img:'della-long',scene:'possessions',title:'Della’s hair',line:'One of the two possessions.'},
   {img:'cascade',scene:'cascade',title:'A cascade of brown waters',line:'It reached below her knee.'},
+  {img:'della-tear',scene:'cascade',title:'Once she faltered',line:'A tear or two on the worn red carpet.'},
   {img:'street',scene:'eve',title:'Christmas Eve',line:'A passage without words.'},
   {img:'sofronie',scene:'sofronie',title:'Madame Sofronie',line:'Large, too white, chilly.'},
-  {img:'della-short',scene:'sofronie',title:'Afterwards',line:'The same canvas, repainted.'},
+  {img:'della-shop',scene:'sofronie',title:'Down rippled the brown cascade',line:'For the last time.'},
+  {img:'della-short',scene:'sofronie',title:'Afterwards',line:'The same face without it.'},
+  {img:'della-curls',scene:'seven',title:'Tiny, close-lying curls',line:'Long, carefully, and critically.'},
   {img:'flat-night',scene:'seven',title:'Seven o’clock',line:'The same room, waiting.'},
+  {img:'della-wait',scene:'seven',title:'The corner of the table',line:'His step on the stair.'},
   {img:'jim-door',scene:'jim',title:'Jim',line:'He was only twenty-two.'},
   {img:'embrace',scene:'combs',title:'Ten seconds',line:'The narrator is looking the other way.'},
   {img:'combs',scene:'combs',title:'The Combs',line:'Pure tortoise shell, with jewelled rims.'},
+  {img:'della-gift',scene:'watch',title:'Upon her open palm',line:'A chain for the watch.'},
   {img:'together',scene:'watch',title:'Put the chops on',line:'What is left when everything has been given.'},
   {img:'magi',scene:'magi',title:'The magi',line:'Wonderfully wise men.'}].filter(q=>!W.have||W.have[q.img])},
  get things(){return[
