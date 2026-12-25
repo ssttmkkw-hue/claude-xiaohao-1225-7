@@ -1,2 +1,50 @@
-# claude-xiaohao-1225-7
-claude xiaohao 1225 #7
+# The Gift of the Magi
+
+*Living Literature, no. 1.* An illustrated, narrated, playable edition of O. Henry's story (1906): fifteen painted scenes, one voice, original music, winter street sound, and a few things you may pick up. The complete text is spoken and shown, unaltered.
+
+> **Work in progress.** The narration, text, music, sound and program are complete. Most of the paintings are still to be made; where one is missing the page stays dark and says *the paint is still wet…*
+>
+> **画图的人从这里开始：[ART_BRIEF.md](ART_BRIEF.md)**
+
+## Open it
+
+Serve the `app` folder with any static web server and open `index.html`.
+
+```bash
+python3 -m http.server 8000 --directory app
+```
+
+Or build one file that needs no server at all:
+
+```bash
+python3 tools/build_standalone.py
+```
+
+## Four editions, one bookmark
+
+- **The living book.** Paintings, voice, music, objects.
+- **The audiobook.** The voice, a lit window, and snow.
+- **The reading room.** The typeset text with margin notes; tap old words for their meaning; keep the ones you want.
+- **The gallery.** Plates and objects. Pages you have not reached stay under tissue.
+
+Changing edition keeps your place. So does closing the page.
+
+| Key | |
+|---|---|
+| Space or K | play, pause |
+| ← → | previous, next sentence |
+| Shift ← → | previous, next scene |
+| R | say that sentence again |
+| T | show or hide the words |
+| M / F | mute / full screen |
+
+## Papers
+
+- [Creative direction and scene plan](docs/creative-direction.md)
+- [Architecture, and how to replace the narration](docs/architecture.md)
+- [The text and its collation](docs/text-collation.md)
+- [Assets and licences](docs/assets-and-licences.md)
+- [What was tested, and how](docs/verification.md)
+- [Known limits, and what could come next](docs/limits-and-next.md)
+- [Art brief: every picture still needed](ART_BRIEF.md)
+- [Workshop studies](experiments/index.html) (serve the project folder, not `app`)

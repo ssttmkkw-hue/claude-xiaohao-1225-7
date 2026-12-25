@@ -1,0 +1,64 @@
+/* The Gift of the Magi — manifest, props and gallery. Story-specific; the engine knows none of this. */
+(LL=>{
+const W=LL.works.magi=Object.assign(LL.works.magi||{},{id:'magi',title:'The Gift of the Magi',author:'O. Henry',base:'works/magi/',maps:{},scenes:{},objects:{}});
+const {lerp,clamp,hash,ramp,ease}=LL,TAU=Math.PI*2; const A=n=>W.base+'art/obj/'+n;
+const sp=(n,o)=>Object.assign({sprite:true,img:A(n+'.webp'),nrm:A(n+'.n.webp')},o);
+/* figures on the silhouette sheet: [x, y, w, h, direction] as fractions; filled by data/maps.js */
+W.crowd=[[0,0,1,1,1]];W.crowdAspect=1;
+/* ── props ── sizes in device pixels */
+const P=W.props={
+  /* real diameters in mm, so the pile looks like money */
+  mm:{half:30.6,quarter:24.3,dime:17.9,nickel:21.2,twocent:23,cent:19,cent2:19},
+  coin(k,x,y,u,{rot=0,a=1,light,lift=0,squash=1,gloss,lc}={}){ const d=P.mm[k]*u,o=[]; o.push({sprite:true,shadow:true,x:x+d*(.07+lift*.35),y:y+d*(.09+lift*.5),w:d*(1.32+lift*.5),h:d*(1.3+lift*.5)*Math.max(.2,squash),a:a*(.62-.3*clamp(lift))}); o.push(sp(k,{x,y:y-lift*d*.4,w:d,h:d*squash,rot,a,light,gloss:gloss==null?(k.startsWith('cent')||k==='twocent'?.5:.72):gloss,lc})); return o },
+  /* $1.87: a half, two quarters, two dimes, a nickel, a two-cent piece — and sixty pennies */
+  purse:['half','quarter','quarter','dime','dime','nickel','twocent',...Array.from({length:60},(_,i)=>i%3?'cent':'cent2')],
+  /* the watch. open 0…1 swings the cover on its left hinge; hands are drawn on the upper canvas */
+  watch(e,x,y,R,{open=1,time=0,a=1,light,crown=true}={}){ const o=[],c=Math.cos(open*Math.PI); const S={a,light,gloss:.72,lc:[.86,.77,.64],amb:.20};
+    o.push({sprite:true,shadow:true,x:x+R*.10,y:y+R*.16,w:R*2.75,h:R*2.75,a:a*.75}); if(crown)o.push(sp('watch-crown',Object.assign({x,y:y-R*1.20,w:R*1.05,h:R*1.05},S))); o.push(sp('watch-body',Object.assign({x,y,w:R*2,h:R*2},S,{gloss:.5,lc:[.80,.75,.66]})));
+    if(c>.01)o.push(sp('watch-lid',Object.assign({x:x-R+R*c,y,w:R*2*c,h:R*2},S))); else if(c<-.01)o.push(sp('watch-inner',Object.assign({x:x-R+R*c*.98,y,w:-R*2*c*.98,h:R*1.97},S,{gloss:.42,lc:[.62,.52,.40],amb:.16})));
+    P.hands={x,y,R,open,time,a}; return o },
+  drawHands(e){ const h=P.hands; if(!h)return; P.hands=null; const{x,y,R,open,time,a}=h; const c=Math.cos(open*Math.PI),edge=x-R+2*R*Math.max(0,c); if(edge>x+R*.98)return; const g=e.ctx; g.save(); g.beginPath();g.rect(edge,y-R*1.1,x+R*1.2-edge,R*2.2);g.clip(); g.globalAlpha=a; g.translate(x,y);
+    const hand=(ang,l,w,tail,moon)=>{g.save();g.rotate(ang);const p=new Path2D();p.moveTo(-w*.35,tail);p.lineTo(w*.35,tail);p.lineTo(w*.42,-l*.52);if(moon){p.quadraticCurveTo(w*2.6,-l*.62,w*.35,-l*.78)}p.lineTo(0,-l);if(moon){p.lineTo(-w*.35,-l*.78);p.quadraticCurveTo(-w*2.6,-l*.62,-w*.42,-l*.52)}else p.lineTo(-w*.42,-l*.52);p.closePath();g.shadowColor='rgba(20,10,5,.5)';g.shadowBlur=R*.02;g.shadowOffsetX=R*.012;g.shadowOffsetY=R*.022;g.fillStyle='#1d2740';g.fill(p);g.shadowColor='transparent';g.strokeStyle='rgba(120,150,210,.55)';g.lineWidth=R*.005;g.stroke(p);g.restore()};
+    const s=time,m=s/60,hh=m/60; g.save();g.translate(0,R*.41);const tk=Math.floor(s*5)/5;g.rotate(tk/60*TAU);g.strokeStyle='#1d2740';g.lineWidth=R*.011;g.beginPath();g.moveTo(0,R*.05);g.lineTo(0,-R*.165);g.stroke();g.restore(); hand(hh/12*TAU,R*.47,R*.042,R*.06,true);hand(m/60*TAU,R*.70,R*.036,R*.08,false); g.fillStyle='#c79a4b';g.beginPath();g.arc(0,0,R*.032,0,7);g.fill();
+    const gl=g.createLinearGradient(-R*.6,-R*.8,R*.3,R*.4);gl.addColorStop(0,'rgba(255,255,255,.26)');gl.addColorStop(.42,'rgba(255,255,255,.05)');gl.addColorStop(.46,'rgba(255,255,255,0)');g.fillStyle=gl;g.beginPath();g.arc(0,0,R*.83,0,7);g.fill(); g.restore() },
+  /* a chain laid along points [[x,y]…] evenly spaced; alternate links are seen edge-on */
+  links(pts,size,{a=1,light,shadow=true,gloss=.95,lc=[1.05,1.08,1.14]}={}){ const o=[]; if(shadow)for(let i=0;i<pts.length;i+=1)o.push({sprite:true,shadow:true,x:pts[i][0]+size*.22,y:pts[i][1]+size*.34,w:size*1.5,h:size*1.35,a:a*.5}); const put=(i,n)=>{const p=pts[Math.max(0,i-1)],q=pts[Math.min(pts.length-1,i+1)];o.push(sp(n,{x:pts[i][0],y:pts[i][1],w:size*(n==='link-a'?1.36:1.22),h:size*(n==='link-a'?1.36:1.22),rot:Math.atan2(q[1]-p[1],q[0]-p[0]),a,light,gloss,lc,amb:.42}))}; for(let i=0;i<pts.length;i+=2)put(i,'link-a');for(let i=1;i<pts.length;i+=2)put(i,'link-b'); return o },
+  /* resample a smooth path to n equal steps */
+  path(f,n){ const q=[];let L=0,pr=f(0);q.push([0,pr]);const acc=[0];for(let i=1;i<=160;i++){const p=f(i/160);L+=Math.hypot(p[0]-pr[0],p[1]-pr[1]);acc.push(L);q.push([i/160,p]);pr=p}const out=[];let j=0;for(let i=0;i<n;i++){const d=L*i/(n-1);while(j<159&&acc[j+1]<d)j++;const k=(d-acc[j])/Math.max(1e-6,acc[j+1]-acc[j]);out.push([lerp(q[j][1][0],q[j+1][1][0],k),lerp(q[j][1][1],q[j+1][1][1],k)])}return{pts:out,len:L} },
+  /* the old leather strap, threaded through the bow of the watch whose centre is x,y and radius R */
+  strap(x,y,R,opt={}){const n=R*3.5,cy=y-R*1.28-n*.44,a=opt.a==null?1:opt.a;return[{sprite:true,shadow:true,x:x+R*.12,y:cy+R*.1,w:R*1.35,h:n*1.1,a:.5*a},{sprite:true,img:W.base+'art/obj/strap.webp',nrm:W.base+'art/obj/strap.n.webp',x,y:cy,w:n,h:n,rot:Math.PI/2,gloss:.18,lc:[1.05,.92,.78],amb:.4,light:opt.light,a}]},
+  /* the finished fob chain: swivel, links, bar */
+  fob(f,size,opt={}){ const {len}=P.path(f,2),n=Math.max(5,Math.round(len/(size*.86))|1),{pts}=P.path(f,n); const o=P.links(pts,size,opt),b=Object.assign({a:1,gloss:.95,lc:[1.05,1.08,1.14],amb:.42},opt); const ang=(i,j)=>Math.atan2(pts[j][1]-pts[i][1],pts[j][0]-pts[i][0]); if(opt.ends!==false){const r=ang(1,0);o.push(sp('swivel',{x:pts[0][0]+Math.cos(r)*size*1.25,y:pts[0][1]+Math.sin(r)*size*1.25,w:size*3,h:size*3,rot:r,a:b.a,light:b.light,gloss:b.gloss,lc:b.lc,amb:b.amb}));const m=pts.length-1,s=ang(m-1,m);o.push(sp('tbar',{x:pts[m][0]+Math.cos(s)*size*.8,y:pts[m][1]+Math.sin(s)*size*.8,w:size*3.6,h:size*3.6,rot:s+Math.PI/2,a:b.a,light:b.light,gloss:b.gloss,lc:b.lc,amb:b.amb}))} return o },
+  /* a light that wanders like a lamp being carried, or follows the pointer in the object theatre */
+  lamp(e,x=.3,y=.05,sway=.03){return[(x+sway*Math.sin(e.tim*.5)+e.ptr[0]*.06)*e.W,(y+sway*.6*Math.cos(e.tim*.37)+e.ptr[1]*.05)*e.H]}
+};
+/* ── audiobook edition: one lit window and the snow ── */
+W.quiet=(p,e)=>({bg:[.05,.06,.09],planes:()=>[{img:'outside',cam:[.5+.02*Math.sin(e.tim*.03),.45,1.12],par:e.par(.8),focus:.4,glow:.35,grade:[.9,.72,-.1,1.02],px:[0,0,e.W,e.H],vig:.6}],over:e=>{const v=e.vp;e.vp={x:0,y:0,w:e.W,h:e.H};LL.fx.snow(e,{amt:.55,wind:.12,a:.8});LL.fx.gradient(e,[[0,'rgba(10,9,14,0)'],[.45,'rgba(10,9,14,.1)'],[1,'rgba(10,9,14,.88)']]);e.vp=v}});
+W.gallery={
+ plates:[
+  {img:'della-count',scene:'coins',title:'Three times Della counted it',line:'Winter light, a bare table.'},
+  {img:'flat',scene:'flat',title:'A furnished flat at $8 per week',line:'The pier-glass hangs between the windows.'},
+  {img:'yard',scene:'window',title:'A grey cat, a grey fence',line:'Painted almost without colour.'},
+  {img:'della-bright',scene:'glass',title:'Della',line:'The master portrait. Every later likeness was painted from it.'},
+  {img:'sheba',scene:'possessions',title:'The Queen of Sheba',line:'Across the airshaft.'},{img:'solomon',scene:'possessions',title:'King Solomon',line:'In the basement, with all his treasures.'},
+  {img:'cascade',scene:'cascade',title:'A cascade of brown waters',line:'It reached below her knee.'},
+  {img:'street',scene:'eve',title:'Christmas Eve',line:'A passage without words.'},
+  {img:'sofronie',scene:'sofronie',title:'Madame Sofronie',line:'Large, too white, chilly.'},
+  {img:'della-short',scene:'sofronie',title:'Afterwards',line:'The same canvas, repainted.'},
+  {img:'flat-night',scene:'seven',title:'Seven o’clock',line:'The same room, waiting.'},
+  {img:'jim-door',scene:'jim',title:'Jim',line:'He was only twenty-two.'},
+  {img:'embrace',scene:'combs',title:'Ten seconds',line:'The narrator is looking the other way.'},
+  {img:'combs',scene:'combs',title:'The Combs',line:'Pure tortoise shell, with jewelled rims.'},
+  {img:'together',scene:'watch',title:'Put the chops on',line:'What is left when everything has been given.'},
+  {img:'magi',scene:'magi',title:'The magi',line:'Wonderfully wise men.'}],
+ things:[
+  {obj:'coins',scene:'coins',title:'One dollar and eighty-seven cents',line:'Pick up the coins and turn them to the light.'},
+  {obj:'room',scene:'flat',title:'The flat',line:'Look about the room.'},
+  {obj:'pane',scene:'window',title:'The frosted window',line:'Rub a clear place with your finger.'},
+  {obj:'mirror',scene:'glass',title:'The pier-glass',line:'See if you can master the art.'},
+  {obj:'watch',scene:'possessions',title:'Jim’s watch',line:'Open the cover, and listen.'},
+  {obj:'chain',scene:'wings',title:'The platinum fob chain',line:'Let it run through your fingers.'},
+  {obj:'combs',scene:'combs',title:'The combs',line:'Move the lamp behind the tortoise shell.'}],
+ passages:[{id:'p1s1',scene:'coins'},{id:'p2s3',scene:'coins'},{id:'p5s2',scene:'window'},{id:'p9s1',scene:'cascade'},{id:'p17s8',scene:'wings'},{id:'p22s4',scene:'seven'},{id:'p31s5',scene:'jim'},{id:'p42s3',scene:'watch'},{id:'p43s5',scene:'magi'},{id:'p43s8',scene:'magi'}]
+};
+})(LL);

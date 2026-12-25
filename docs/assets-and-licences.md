@@ -1,0 +1,47 @@
+# Assets and licences
+
+Everything was made or run on the build machine. No hosted or metered AI service was called at any point.
+
+## Text
+
+| | |
+|---|---|
+| Story | O. Henry (William Sydney Porter), "The Gift of the Magi", in *The Four Million*, New York, 1906. Public domain. |
+| Source used | Project Gutenberg eBook #2776 (*The Four Million*), via its public GITenberg mirror. Licence text removed; story text unchanged. |
+| Collated with | Project Gutenberg eBook #7256 (the story alone). See `text-collation.md`. |
+
+## Voice
+
+| | |
+|---|---|
+| Narration | Synthetic. Kokoro-82M (Apache-2.0), run locally with onnxruntime. Blends of its published voices: narrator `af_heart`+`af_bella`; Jim `am_michael`+`am_fenrir`; Madame `af_kore`+`bf_emma`; the prayer `af_heart`+`af_nicole`. |
+| Pronunciation | misaki (MIT) with a hand-made list for this story. |
+| Checked with | NVIDIA Parakeet TDT 0.6b v2 (CC-BY-4.0), int8 conversion, run locally with sherpa-onnx (Apache-2.0). Used for checking only; not shipped. |
+
+## Pictures
+
+| | |
+|---|---|
+| Paintings | Made for this edition with Stable Diffusion XL base 1.0 (CreativeML Open RAIL++-M licence), run locally on CPU, from written shot descriptions; several from underpaintings and masks drawn for the purpose. Selected, retouched and combined by hand-written scripts in `tools/art`. |
+| Enlarging | Real-ESRGAN `realesr-general-x4v3` (BSD-3-Clause), blended with an ordinary enlargement. |
+| Depth maps | Depth Anything V2 Small (Apache-2.0). |
+| Coins, watch, chain, strap | Computed by `tools/art/sculpt.py`. The coin faces are simplified designs, not reproductions of United States coinage. |
+| Snow, frost, steam, cat, card, sign, clock, picture frame, constellations | Drawn in code. |
+
+The paintings are machine-assisted. They are not by, and are not presented as by, any historical painter.
+
+## Sound
+
+| | |
+|---|---|
+| Music | Original score written for this edition (`tools/sound/score.py`), except the carol on Christmas Eve, "We Three Kings" (John Henry Hopkins Jr., 1857, public domain), newly arranged. |
+| Instruments | Versilian Studios Chamber Orchestra 2, Community Edition (CC0). |
+| Effects and ambience | Synthesised by `tools/sound/foley.py`. No recordings of anyone else's were used. |
+
+## Type
+
+All SIL Open Font License 1.1: Sorts Mill Goudy and Goudy Bookletter 1911 (Barry Schwartz, The League of Moveable Type), Pinyon Script (Nicole Fally), Federo (Olexa Volochay, Cyreal).
+
+## Code
+
+Everything in `app/`, `experiments/` and `tools/` was written for this project. The app has no third-party JavaScript.

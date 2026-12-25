@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Gift of the Magi</title>
+<meta name="claude:search" content="An illustrated, narrated edition of O. Henry's short story The Gift of the Magi. Painted scenes move gently while the complete 1906 text is read aloud, with music, winter street sound and objects to touch: coins, a pocket watch, a fob chain, a wrapped package. Also an audiobook, a typeset reading edition with margin notes and vocabulary, and a gallery of plates. Looks like a hand-painted Edwardian storybook.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="engine/engine.css">
+</head>
+<body data-mode="story">
+<div id="stage" aria-label="Illustrated stage">
+  <canvas id="paint"></canvas><canvas id="over"></canvas>
+  <div id="letters" aria-live="off"></div>
+  <div id="hot"></div>
+  <p id="wait">the paint is still wet…</p>
+</div>
+
+<section id="cover">
+  <div class="title">
+    <h1><span>The Gift</span> <i>of the</i> <span>Magi</span></h1>
+    <p class="by">by O. Henry</p>
+    <button id="open" class="lead">Open the book</button>
+    <button id="resume" hidden>Go on from <em></em></button>
+    <p class="fine">Fifteen minutes, read aloud. Best with sound.<br><button class="link" data-mode-go="audio">Only listen</button> <button class="link" data-mode-go="read">Only read</button></p>
+  </div>
+</section>
+
+<section id="listen" aria-label="Audiobook"><p id="aline"></p></section>
+
+<section id="read" aria-label="Reading room">
+  <div class="tools"><button id="readvoice"><span>Read to me</span></button><button id="para-again">Repeat the paragraph</button><label><input type="checkbox" id="opt-learn"><span>Explain old words</span></label><button data-panel="settings" aria-expanded="false">Type and voice</button></div>
+  <article>
+    <header><h1>The Gift<br><i>of the</i><br>Magi</h1><p>O. Henry</p></header>
+    <div id="pages"></div>
+    <footer><p>The story is printed exactly as in <i>The Four Million</i> (New York, 1906). Chapter titles, and every note marked ❧, are additions of this edition and are not O. Henry’s.</p></footer>
+  </article>
+</section>
+
+<section id="gallery" aria-label="Gallery">
+  <h2>Plates</h2><p class="sub">Pages you have not reached are kept under tissue, so nothing is given away. <button id="lift" class="link">Lift every tissue</button></p>
+  <div id="plates"></div>
+  <h2>Things you may handle</h2><div id="things"></div>
+  <h2>Lines worth hearing again</h2><div id="passages"></div>
+  <h2>My words</h2><ul id="mywords"></ul>
+</section>
+
+<nav id="bar" aria-label="Playback">
+  <div class="seekrow"><span id="now">0:00</span><div class="track"><div id="ticks"></div><input id="seek" type="range" min="0" max="1000" step="0.5" value="0" aria-label="Position in the story"></div><span id="left"></span></div>
+  <div class="row">
+    <button data-panel="scenes" aria-expanded="false" class="where"><svg viewBox="0 0 24 24"><path d="M5 5.5h14M5 12h14M5 18.5h9"/></svg><span id="where">The Gift of the Magi</span></button>
+    <div class="keys">
+      <button id="prev" aria-label="Previous scene"><svg viewBox="0 0 24 24"><path d="M18 6l-8 6 8 6M6.5 6v12"/></svg></button>
+      <button id="sprev" aria-label="Previous sentence"><svg viewBox="0 0 24 24"><path d="M14.5 6l-7 6 7 6"/></svg></button>
+      <button id="play" aria-label="Play"><svg viewBox="0 0 24 24"><path class="pl" d="M8 5.2c3.8 2 7.4 4.300 11 6.800-3.600 2.500-7.200 4.800-11 6.800z"/><path class="pa" d="M8.500 5.500v13M15.500 5.500v13"/></svg></button>
+      <button id="snext" aria-label="Next sentence"><svg viewBox="0 0 24 24"><path d="M9.500 6l7 6-7 6"/></svg></button>
+      <button id="next" aria-label="Next scene"><svg viewBox="0 0 24 24"><path d="M6 6l8 6-8 6M17.500 6v12"/></svg></button>
+    </div>
+    <div class="ends">
+      <button data-panel="modes" aria-expanded="false" aria-label="Editions"><svg viewBox="0 0 24 24"><path d="M12 6.500C9.500 5 6.500 4.800 3.500 5.300v13c3-.5 6-.3 8.500 1.200 2.500-1.500 5.500-1.700 8.500-1.200v-13C17.500 4.800 14.500 5 12 6.500zM12 6.500v13"/></svg><span>Editions</span></button>
+      <button data-panel="settings" aria-expanded="false" aria-label="Sound and type"><svg viewBox="0 0 24 24"><path d="M4 8h9M18.500 8H20M4 16h2.500M12 16h8"/><circle cx="15.700" cy="8" r="2.300"/><circle cx="9.200" cy="16" r="2.300"/></svg><span>Sound &amp; type</span></button>
+      <button id="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4.500 9V4.500H9M15 4.500h4.500V9M19.500 15v4.500H15M9 19.500H4.500V15"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<aside class="panel" id="scenes" aria-label="Contents"><button class="x" aria-label="Close">×</button><h3>Contents</h3><ol id="scenelist"></ol></aside>
+<aside class="panel" id="modes" aria-label="Editions"><button class="x" aria-label="Close">×</button><h3>Four editions, one bookmark</h3>
+  <button data-mode-go="story"><b>The living book</b><span>Paintings, voice, music and things to touch</span></button>
+  <button data-mode-go="audio"><b>The audiobook</b><span>The voice, a lit window, and snow</span></button>
+  <button data-mode-go="read"><b>The reading room</b><span>The complete text, with margin notes and old words explained</span></button>
+  <button data-mode-go="gallery"><b>The gallery</b><span>Plates, objects and passages to revisit</span></button>
+</aside>
+<aside class="panel" id="settings" aria-label="Sound and type"><button class="x" aria-label="Close">×</button><h3>Sound</h3>
+  <label class="sl"><span>Voice</span><input id="vol-voice" type="range" min="0" max="100"></label>
+  <label class="sl"><span>Music</span><input id="vol-music" type="range" min="0" max="100"></label>
+  <label class="sl"><span>Rooms and streets</span><input id="vol-ambience" type="range" min="0" max="100"></label>
+  <label class="sl"><span>Small sounds</span><input id="vol-effects" type="range" min="0" max="100"></label>
+  <h4>Pace of the voice</h4><div id="rate" class="seg"></div>
+  <button id="again" class="wide">Say that sentence again</button>
+  <label class="ck"><input type="checkbox" id="opt-stop"><span>Stop when this scene ends</span></label>
+  <h3>Words</h3>
+  <label class="ck"><input type="checkbox" id="opt-words"><span>Show the words on the paintings</span></label>
+  <div class="seg"><button data-follow="word">Follow each word</button><button data-follow="sentence">Each sentence</button><button data-follow="off">Do not follow</button></div>
+  <label class="sl"><span>Size of type</span><input id="opt-size" type="range" min="80" max="150"></label>
+  <label class="sl"><span>Space between lines</span><input id="opt-lead" type="range" min="130" max="210"></label>
+  <label class="ck"><input type="checkbox" id="opt-learn2"><span>Explain old words when I tap them</span></label>
+  <label class="ck"><input type="checkbox" id="opt-calm"><span>Keep the pictures still</span></label>
+</aside>
+
+<section id="object" aria-label="Object theatre"><button class="x" aria-label="Return to the story">×</button><div class="cap"><h3></h3><blockquote></blockquote><p class="hint"></p><p class="note"></p><button id="object-hear" class="link">Hear this line in the story</button></div></section>
+<div id="gloss" role="dialog" aria-label="Meaning"></div>
+<section id="epi"><button id="stay">Stay by the window</button><button id="again-story">Begin again</button><button data-mode-go="gallery">Turn back through the plates</button></section>
+
+<script src="engine/core.js"></script>
+<script src="engine/easel.js"></script>
+<script src="engine/audio.js"></script>
+<script src="engine/timeline.js"></script>
+<script src="engine/text.js"></script>
+<script src="engine/effects.js"></script>
+<script src="engine/interface.js"></script>
+<script src="engine/player.js"></script>
+<script src="works/magi/data/timing.js"></script>
+<script src="works/magi/data/notes.js"></script>
+<script src="works/magi/work.js"></script>
+<script src="works/magi/objects.js"></script>
+<script src="works/magi/data/maps.js"></script>
+<script src="works/magi/scenes-1.js"></script>
+<script src="works/magi/scenes-2.js"></script>
+<script>window.player = new LL.Player(LL.works.magi);</script>
+</body>
+</html>

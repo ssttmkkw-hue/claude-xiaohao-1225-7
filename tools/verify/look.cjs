@@ -1,0 +1,10 @@
+/* look.cjs <url> <out dir> [--w 1280 --h 720 --dpr 1 --q '?canvas2d' --mode story] scene@seconds …  — freeze the story at chosen moments and photograph it */
+const {chromium}=require('playwright');const a=process.argv.slice(2),o={w:1280,h:720,dpr:1,q:'',mode:'story'},pos=[];for(let i=0;i<a.length;i++)a[i].startsWith('--')?o[a[i].slice(2)]=a[++i]:pos.push(a[i]);const[url,out,...at]=pos;
+(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required','--mute-audio']});const c=await b.newContext({viewport:{width:+o.w,height:+o.h},deviceScaleFactor:+o.dpr,hasTouch:!!o.touch,isMobile:!!o.touch,reducedMotion:o.calm?'reduce':'no-preference'});const p=await c.newPage();const seen=new Set();const log=m=>{if(!seen.has(m)){seen.add(m);console.log(m)}};
+ p.on('console',m=>{if(['error','warning'].includes(m.type())&&!/GPU stall|swiftshader/i.test(m.text()))log(m.type()+': '+m.text().slice(0,300))});p.on('pageerror',e=>log('PAGEERROR '+e.message+' '+(e.stack||'').split('\n').slice(1,4).join(' | ')));
+ await p.goto(url+(o.q||''));await p.waitForFunction('window.player',null,{timeout:15000});await p.evaluate('document.fonts.ready');
+ for(const s of at){const[id,t]=s.split('@');
+  if(id==='cover'){await p.waitForTimeout(1500);await p.screenshot({path:`${out}/cover.png`});continue}
+  const r=await p.evaluate(async([id,t,mode])=>{const P=player;P.started=true;document.body.classList.add('started');if(P.mode!==mode)P.setMode(mode);const i=P.scenes.findIndex(s=>s.id===id);let T=/^p\d/.test(t)?null:+t;if(T==null){const[k,d]=t.split('+');T=P.scenes[i].M.s(k)+(+d||0)}if(P.idx!==i||!P.primed){P.primed=true;await P.go(i,T,false)}else P.seek(T);await Promise.race([P.preload(i),new Promise(r=>setTimeout(r,20000))]);P.seek(T);const f=performance.now();P.step(f);P.step(f+16);return T.toFixed(1)},[id,t,o.mode]);
+  await p.waitForTimeout(+(o.wait||900));await p.screenshot({path:`${out}/${id}-${r}${o.tag||''}.png`,timeout:60000})}
+ await b.close()})().catch(e=>{console.error(e);process.exit(1)});
