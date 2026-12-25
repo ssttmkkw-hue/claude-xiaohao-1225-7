@@ -16,7 +16,7 @@
 
 ## 二、微信读的是哪些标签
 
-这个页面里几处文字故意不一样，正好能看出来微信用了哪个【真机】：
+这个页面里几处文字碰巧不一样，正好能看出微信用了哪个【真机】：
 
 - **标题用的是 `<title>`**，不是 `og:title`。页面的 `og:title` 是“麦琪的礼物 · The Gift of the Magi”，卡片上只显示了 `<title>` 里的 “The Gift of the Magi”。想让朋友圈显示中文，要改 `<title>`。
 - **描述用的是 `og:description` 或 `itemprop="description"`**（两处写的一样，分不出是哪个），不是英文的 `<meta name="description">`。
