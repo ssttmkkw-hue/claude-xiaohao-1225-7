@@ -14,7 +14,7 @@ The original build used local tools. The Della portraits below used hosted image
 
 | | |
 |---|---|
-| Narration | Synthetic. Kokoro-82M (Apache-2.0), run locally with onnxruntime. Blends of its published voices: narrator `af_heart`+`af_bella`; Della `af_jessica`+`bf_alice`, lifted 8 %; Jim `am_michael`+`am_fenrir`; Madame `af_kore`+`bf_emma`; the prayer, Della's voice with `af_nicole`. |
+| Narration | Synthetic. Kokoro-82M (Apache-2.0), run locally with onnxruntime. Blends of its published voices: narrator `af_heart`+`af_bella`; Della the same two in other proportions, lifted 3 %; Jim `am_michael`+`am_fenrir`; Madame `af_kore`+`bf_emma`; the prayer, Della's voice with `af_nicole`. |
 | Pronunciation | misaki (MIT) with a hand-made list for this story. |
 | Checked with | NVIDIA Parakeet TDT 0.6b v2 (CC-BY-4.0), int8 conversion, run locally with sherpa-onnx (Apache-2.0). Used for checking only; not shipped. |
 

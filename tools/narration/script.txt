@@ -81,7 +81,7 @@ Where she stopped the sign read: "Mme. Sofronie. Hair Goods of All Kinds." {| p=
 One flight up Della ran, and collected herself, panting. {| p=.5}
 Madame, large, too white, chilly, hardly looked the "Sofronie." {| s=.88 p=1.1}
 
-<della>"Will you buy my hair?"</> asked Della. {| s=.94 p=.9}
+<della>"Will you buy my hair?"</> asked Della. {| s=.90 p=.9}
 
 <madame>"I buy hair,"</> said Madame. {| p=.5}
 <madame>"Take yer hat off and let's have a sight at the looks of it."</> {| p=1.0}
@@ -89,7 +89,7 @@ Madame, large, too white, chilly, hardly looked the "Sofronie." {| s=.88 p=1.1}
 Down rippled the brown cascade. {| s=.82 p=1.8}
 <madame>"Twenty dollars,"</> said Madame, lifting the mass with a practised hand. {| p=.9}
 
-<della>"Give it to me quick,"</> said Della. {| s=1.0 p=.8}
+<della>"Give it to me quick,"</> said Della. {| s=.96 p=.8}
 [hold shears 14]
 
 == wings | IX | On Rosy Wings
@@ -117,8 +117,8 @@ Which is always a tremendous task, dear friends--a mammoth task. {| p=1.3}
 Within forty minutes her head was covered with tiny, close-lying curls that made her look wonderfully like a truant schoolboy. {| p=.7}
 She looked at her reflection in the mirror long, carefully, and critically. {| s=.86 p=1.5}
 
-<della>"If Jim doesn't kill me,"</> she said to herself, <della>"before he takes a second look at me, he'll say I look like a Coney Island chorus girl.</> {| s=.96 p=.5}
-<della>But what could I do--oh! what could I do with a dollar and eighty-seven cents?"</> {| s=.94 p=1.8}
+<della>"If Jim doesn't kill me,"</> she said to herself, <della>"before he takes a second look at me, he'll say I look like a Coney Island chorus girl.</> {| s=.92 p=.5}
+<della>But what could I do--oh! what could I do with a dollar and eighty-seven cents?"</> {| s=.90 p=1.8}
 
 At 7 o'clock the coffee was made and the frying-pan was on the back of the stove hot and ready to cook the chops. {| p=1.4}
 
@@ -140,30 +140,30 @@ He simply stared at her fixedly with that peculiar expression on his face. {| s=
 
 Della wriggled off the table and went for him. {| p=.7}
 
-<della>"Jim, darling,"</> she cried, <della>"don't look at me that way.</> {| s=1.02 p=.4}
-<della>I had my hair cut off and sold because I couldn't have lived through Christmas without giving you a present.</> {| s=1.0 p=.45}
-<della>It'll grow out again--you won't mind, will you?</> {| s=.98 p=.45}
-<della>I just had to do it.</> {| s=.92 p=.35}
-<della>My hair grows awfully fast.</> {| s=1.03 p=.4}
-<della>Say 'Merry Christmas!' Jim, and let's be happy.</> {| s=1.02 p=.35}
-<della>You don't know what a nice--what a beautiful, nice gift I've got for you."</> {| s=1.0 p=1.4}
+<della>"Jim, darling,"</> she cried, <della>"don't look at me that way.</> {| s=.98 p=.4}
+<della>I had my hair cut off and sold because I couldn't have lived through Christmas without giving you a present.</> {| s=.96 p=.45}
+<della>It'll grow out again--you won't mind, will you?</> {| s=.94 p=.45}
+<della>I just had to do it.</> {| s=.88 p=.35}
+<della>My hair grows awfully fast.</> {| s=.99 p=.4}
+<della>Say 'Merry Christmas!' Jim, and let's be happy.</> {| s=.98 p=.35}
+<della>You don't know what a nice--what a beautiful, nice gift I've got for you."</> {| s=.96 p=1.4}
 
 <jim>"You've cut off your hair?"</> asked Jim, laboriously, as if he had not arrived at that patent fact yet even after the hardest mental labor. {| s=.84 p=.8}
 
-<della>"Cut it off and sold it,"</> said Della. {| s=1.0 p=.4}
-<della>"Don't you like me just as well, anyhow?</> {| s=.97 p=.5}
-<della>I'm me without my hair, ain't I?"</> {| s=.90 p=1.3}
+<della>"Cut it off and sold it,"</> said Della. {| s=.96 p=.4}
+<della>"Don't you like me just as well, anyhow?</> {| s=.93 p=.5}
+<della>I'm me without my hair, ain't I?"</> {| s=.86 p=1.3}
 
 Jim looked about the room curiously. {| s=.88 p=1.3}
 
 <jim>"You say your hair is gone?"</> he said, with an air almost of idiocy. {| s=.82 p=1.0}
 
-<della>"You needn't look for it,"</> said Della. {| s=.97 p=.4}
-<della>"It's sold, I tell you--sold and gone, too.</> {| s=.96 p=.7}
-<della>It's Christmas Eve, boy.</> {| s=.88 p=.5}
-<della>Be good to me, for it went for you.</> {| s=.88 p=.9}
-<della>Maybe the hairs of my head were numbered,"</> she went on with sudden serious sweetness, <della>"but nobody could ever count my love for you.</> {| s=.86 p=1.6}
-<della>Shall I put the chops on, Jim?"</> {| s=.94 p=2.0}
+<della>"You needn't look for it,"</> said Della. {| s=.93 p=.4}
+<della>"It's sold, I tell you--sold and gone, too.</> {| s=.92 p=.7}
+<della>It's Christmas Eve, boy.</> {| s=.84 p=.5}
+<della>Be good to me, for it went for you.</> {| s=.84 p=.9}
+<della>Maybe the hairs of my head were numbered,"</> she went on with sudden serious sweetness, <della>"but nobody could ever count my love for you.</> {| s=.83 p=1.6}
+<della>Shall I put the chops on, Jim?"</> {| s=.90 p=2.0}
 
 == combs | XII | Ten Seconds
 Out of his trance Jim seemed quickly to wake. {| s=.88 p=.5}
@@ -198,11 +198,11 @@ Jim had not yet seen his beautiful present. {| p=.4}
 She held it out to him eagerly upon her open palm. {p=.8}
 The dull precious metal seemed to flash with a reflection of her bright and ardent spirit. {| s=.86 p=1.4}
 
-<della>"Isn't it a dandy, Jim?</> {| s=.98 p=.35}
-<della>I hunted all over town to find it.</> {| s=1.05 p=.3}
-<della>You'll have to look at the time a hundred times a day now.</> {| s=1.05 p=.4}
-<della>Give me your watch.</> {| s=1.02 p=.3}
-<della>I want to see how it looks on it."</> {| s=1.02 p=1.8}
+<della>"Isn't it a dandy, Jim?</> {| s=.94 p=.35}
+<della>I hunted all over town to find it.</> {| s=1.01 p=.3}
+<della>You'll have to look at the time a hundred times a day now.</> {| s=1.01 p=.4}
+<della>Give me your watch.</> {| s=.98 p=.3}
+<della>I want to see how it looks on it."</> {| s=.98 p=1.8}
 
 Instead of obeying, Jim tumbled down on the couch and put his hands under the back of his head and smiled. {| s=.86 p=1.6}
 

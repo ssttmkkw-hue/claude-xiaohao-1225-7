@@ -16,8 +16,9 @@ VOC=json.load(open(os.path.join(os.path.dirname(kokoro_onnx.__file__),'config.js
 V=np.load(VOICES)
 mix=lambda **k:sum(V[n]*w for n,w in k.items())
 # The cast. One storyteller carries the book; Della, Jim and Madame have voices of their own for what they say themselves.
-# A third number lifts the whole voice, pitch and resonance together: Della is younger and brighter than the storyteller.
-CAST={'narrator':(mix(af_heart=.8,af_bella=.2),1.0),'jim':(mix(am_michael=.75,am_fenrir=.25),1.0),'madame':(mix(af_kore=.45,bf_emma=.55),.93),'della':(mix(af_jessica=.5,bf_alice=.5),1.0,1.08),'prayer':(mix(af_jessica=.35,bf_alice=.35,af_nicole=.3),.95,1.08)}
+# A third number lifts the whole voice, pitch and resonance together: Della is the storyteller's near relation, the same two voices in other
+# proportions and a touch higher: full and warm, but not the same person.
+CAST={'narrator':(mix(af_heart=.8,af_bella=.2),1.0),'jim':(mix(am_michael=.75,am_fenrir=.25),1.0),'madame':(mix(af_kore=.45,bf_emma=.55),.93),'della':(mix(af_heart=.4,af_bella=.6),1.0,1.03),'prayer':(mix(af_heart=.3,af_bella=.4,af_nicole=.3),.92,1.03)}
 # How a line is said where the printed punctuation is quieter than the feeling. The page always shows O. Henry's own; the words never change.
 SAID={'della':[('darling,"','darling!"'),('that way.','that way!'),("let's be happy.","let's be happy!"),('to find it.','to find it!'),('dandy, Jim?','dandy--Jim?'),('Give me your watch.','Give me your watch!')],
  'jim':[('cut off your','cut off--your'),('You say your','You say--your')]}
@@ -46,7 +47,7 @@ def quiet(a,t,lo,hi):
     e=np.convolve(a[i:j]**2,np.ones(480)/480,'same'); return (i+int(np.argmin(e)))/SR
 OPEN=set('AIOWYaiuæɑɔəɛɜɪʊʌᵊɚɐ'); SOFT=OPEN|set('ɹlmnŋwjT')
 def unhiss(a,ph,d,v):
-    """These blends add a stray 's' of about a tenth of a second where a phrase opens on a vowel or closes on a voiced sound
+    """Some blends add a stray 's' of about a tenth of a second where a phrase opens on a vowel or closes on a voiced sound
     ("hair?" -> "hairs?"). Silence that and only that: hiss that touches the voice, on the pause side of it. A real s is left alone."""
     if v not in('della','madame'): return a
     n,h=240,60; m=(len(a)-n)//h; X=np.lib.stride_tricks.sliding_window_view(a,n)[::h][:m]; F=np.abs(np.fft.rfft(X*np.hanning(n)))**2; e=F.sum(1)+1e-12; r=F[:,40:].sum(1)/e; top=e.max()
