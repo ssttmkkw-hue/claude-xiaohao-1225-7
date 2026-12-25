@@ -229,3 +229,27 @@ The same room as the new flat.png, exactly the same framing and every object in 
 ```text
 Repaint this portrait in the manner of jim-door.png. Exactly the same young man, the same angle, size and position (centre of the face at 29% of the width and 38% of the height), the same serious look to the right that cannot be read. Natural skin in warm lamplight instead of yellow, clearer drawing of eyes and mouth, thin old dark overcoat, white collar. Quiet warm-grey wall behind, empty on the right. No text.
 ```
+
+## watch-shut
+
+这三张不接上面的统一风格，单独用。参考图：watch-shut-layout（只取位置和大小）。画布 1200×1500，透明背景。
+
+```text
+An antique hunting-case pocket watch, closed. The lid is a plain, gently domed disc of gold with a thin rounded rim. A short gold winding crown at the very top and an oval gold bow above it. Plain smooth solid yellow gold, 18-carat, about 1870, no engraving at all. Soft old gold: pale gold in the highlights, deep brown in the shadows, broad gentle transitions, only the finest hairline scratches from decades of handling. Not orange, not brass, not plastic, not leather. Seen exactly from the front, a perfect circle, no perspective, no tilt. Warm lamplight from the upper left. No chain, no hand, no lettering, no brand. Transparent background, no cast shadow. Canvas 1200x1500, the case a circle centred at (600, 900) with radius 480; where there is a bow, its top is at y = 130.
+```
+
+## watch-face
+
+参考图：watch-face-layout（只取位置和大小）、刚画好的 watch-shut（表冠、吊环、大小、位置要完全重合）。
+
+```text
+The same antique gold pocket watch with its lid swung away: the same crown and bow, the same size and position, a plain rounded gold bezel, and inside it an empty matt dial of pale champagne gold, very slightly darker towards the edge. The dial is completely blank: no numerals, no marks, no hands, no small seconds dial. Plain smooth solid yellow gold, 18-carat, about 1870, no engraving at all. Soft old gold: pale gold in the highlights, deep brown in the shadows, broad gentle transitions, only the finest hairline scratches from decades of handling. Not orange, not brass, not plastic, not leather. Seen exactly from the front, a perfect circle, no perspective, no tilt. Warm lamplight from the upper left. No chain, no hand, no lettering, no brand. Transparent background, no cast shadow. Canvas 1200x1500, the case a circle centred at (600, 900) with radius 480; where there is a bow, its top is at y = 130.
+```
+
+## watch-inside
+
+参考图：watch-inside-layout（只取位置和大小）、watch-shut（同样的金子）。
+
+```text
+The inside of the same watch's gold lid: a plain, shallow, softly polished disc of gold with one thin rounded rim, holding a dim, broad reflection of a warm room. No crown, no bow, no decoration. Plain smooth solid yellow gold, 18-carat, about 1870, no engraving at all. Soft old gold: pale gold in the highlights, deep brown in the shadows, broad gentle transitions, only the finest hairline scratches from decades of handling. Not orange, not brass, not plastic, not leather. Seen exactly from the front, a perfect circle, no perspective, no tilt. Warm lamplight from the upper left. No chain, no hand, no lettering, no brand. Transparent background, no cast shadow. Canvas 1200x1500, the case a circle centred at (600, 900) with radius 480; where there is a bow, its top is at y = 130.
+```
