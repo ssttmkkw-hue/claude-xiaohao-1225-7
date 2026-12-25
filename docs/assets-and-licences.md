@@ -31,6 +31,8 @@ The original build used local tools. The Della portraits below used hosted image
 
 The short-haired Della series and the winter view through the window in `cascade` were made with OpenAI image generation in Codex under the applicable OpenAI service terms. The short portrait in `art-requests/reference/della-short.png` supplies the face for both expression overlays. The separate compositions in `art-requests/reference/standalone/` are for review. The player uses the aligned versions in `art-requests/incoming/`.
 
+The five paintings in the final batch (`jim-door`, `embrace`, `together`, `della-count` and `combs`) were generated with OpenAI image generation in Codex under the applicable OpenAI service terms. The figure paintings use the project's portraits of Jim and Della as references. The full-size PNGs are in `art-requests/incoming/`.
+
 The paintings are machine-assisted. They are not by, and are not presented as by, any historical painter.
 
 ## Sound
