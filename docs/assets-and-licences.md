@@ -29,6 +29,8 @@ The original build used local tools. The Della portraits below used hosted image
 | Coins, watch, chain, strap | Computed by `tools/art/sculpt.py`. The coin faces are simplified designs, not reproductions of United States coinage. |
 | Snow, dust, steam, a tear, Madame's sign | Drawn in code. |
 
+The short-haired Della series and the winter view through the window in `cascade` were made with OpenAI image generation in Codex under the applicable OpenAI service terms. The short portrait in `art-requests/reference/della-short.png` supplies the face for both expression overlays. The separate compositions in `art-requests/reference/standalone/` are for review. The player uses the aligned versions in `art-requests/incoming/`.
+
 The paintings are machine-assisted. They are not by, and are not presented as by, any historical painter.
 
 ## Sound
