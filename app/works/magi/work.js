@@ -36,8 +36,8 @@ W.quiet=(p,e)=>({bg:[.05,.06,.09],planes:()=>[{img:'outside',cam:[.5+.02*Math.si
 /* Two grounds are not paintings at all: a dark cloth and a dark table, made by throwing the lamplit room out of focus.
    For the rest, until a picture is delivered, one that exists takes its place, framed to suit the moment: [picture, [x, y, zoom, x on an upright screen], look]. */
 W.standin={'table-top':['flat-night',[.36,.80,3.2],{soft:7,grade:[.42,.55,.04,1.02]}],velvet:['flat-night',[.47,.30,3.2],{soft:9,grade:[.30,.55,-.12,1.02]}],
- 'della-count':['della-bright',[.48,.46,1.1,.57],{grade:[.74,.90,-.10,1.03]}],'della-window':['flat',[.36,.36,1.5]],
- 'della-glass':['della-bright',[.50,.46,1.12,.57],{grade:[.80,.94,-.06,1.03]}],'della-long':['della-bright',[.51,.46,1.02,.57],{grade:[1,1,.06,1.03]}],cascade:['della-window',[.62,.40,1.35],{grade:[.95,.90,.14,1.03]}],'della-tear':['della-window',[.63,.32,1.75],{grade:[.80,.88,-.06,1.03]}],'della-shop':['della-bright',[.51,.46,1.16,.57],{grade:[.66,.90,-.14,1.04]}],
+ 'della-count':['flat',[.40,.62,1.9],{grade:[.74,.88,-.10,1.03]}],'della-window':['flat',[.36,.36,1.5]],'della-bright':['della-window',[.62,.27,1.75,.66],{grade:[1,1.02,.10,1.04]}],
+ 'della-glass':['della-window',[.62,.34,1.40,.66],{grade:[.86,.94,-.02,1.03]}],'della-long':['della-window',[.62,.28,1.95,.655],{grade:[1.02,1,.14,1.04]}],cascade:['flat',[.50,.36,1.6],{grade:[.98,.98,.12,1.02]}],'della-tear':['della-window',[.62,.32,1.60,.66],{grade:[.78,.88,-.08,1.03]}],'della-shop':['sofronie',[.50,.40,1.25],{grade:[.56,.95,-.18,1.05]}],
  'della-curls':['della-short',[.50,.46,1.05,.57]],'della-wait':['della-short',[.51,.46,1.16,.57]],'della-gift':['della-short',[.50,.46,1.05,.57]],'jim-door':['jim-face',[.36,.42,1.02]],
  embrace:['flat-night',[.36,.55,1.35]],combs:['della-short',[.47,.46,1.12,.57]],together:['flat-night',[.34,.56,1.2]]};
 W.gallery={
@@ -46,7 +46,7 @@ W.gallery={
   {img:'della-count',scene:'coins',title:'Three times Della counted it',line:'Winter light, a bare table.'},
   {img:'flat',scene:'flat',title:'A furnished flat at $8 per week',line:'The pier-glass hangs between the windows.'},
   {img:'della-window',scene:'window',title:'At the window',line:'A grey backyard, and nothing to buy a present with.'},
-  {img:'della-bright',scene:'window',title:'Della',line:'The portrait every later likeness was painted from.'},
+  {img:'della-bright',scene:'window',title:'Many a happy hour',line:'Planning for something nice for him.'},
   {img:'della-glass',scene:'glass',title:'Before the pier-glass',line:'Her eyes were shining brilliantly.'},
   {img:'della-long',scene:'possessions',title:'Della’s hair',line:'One of the two possessions.'},
   {img:'cascade',scene:'cascade',title:'A cascade of brown waters',line:'It reached below her knee.'},
