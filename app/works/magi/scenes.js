@@ -22,8 +22,8 @@ const speech=(id,who,x={})=>Object.assign({ids:[].concat(id),speaker:who},x,{cls
 /* ═══ Title: the window at the end of the street ═══ */
 S.book=(T,pl)=>{
   return{pictures:['outside'],bedList:['wind.mp3'],
-   planes(e){const t=e.t;return shots(e,[hold(0,'outside',[.5,.5,1.03],[.5,.48,1.14],16,{focus:.4,glow:.4,vig:.4,grade:[1,.92,0,1.03]})])},
-   over(e){const t=e.t,V=e.vp,g=e.ctx;fx.snow(e,{amt:.7,wind:.1,a:1})},
+   planes(e){const t=e.t;return shots(e,[hold(0,'outside',[.5,.5,1.03],[.5,.48,1.14],16,{px:e=>[0,0,e.W,e.portrait?e.H:e.vp.h],up:[[.47,.5,1.02],[.46,.49,1.10]],focus:.4,glow:.4,vig:.4,grade:[1,.92,0,1.03]})])},
+   over(e){const t=e.t,V=e.vp,g=e.ctx;fx.snow({...e,vp:{...V,h:e.portrait?e.H:V.h}},{amt:.7,wind:.1,a:1})},
    text:[{ids:['say1'],cls:'huge c m up plain onart mid',lead:.5,tail:3,overlap:true,html:()=>'<span class="s" data-s="say1"><span class="w" data-i="0">The</span> <span class="w" data-i="1">Gift</span> <i><span class="w" data-i="2">of</span> <span class="w" data-i="3">the</span></i> <span class="w" data-i="4">Magi</span></span><br><small id="byl" style="font:italic .34em/2 Goudy,serif"></small>',update:(el,t)=>{const n=el.querySelector('small'),k=t>T.s('say2')-.1;if(n._k!==k){n._k=k;n.style.transition='opacity .8s';n.style.opacity=k?1:0;n.textContent='by O. Henry'}}}],
   beds:t=>({'wind.mp3':.35}),cues:[{path:'opening.mp3',at:1.4,len:30,gain:.95,carry:true}],sfx:[{at:.12,path:'book-open.mp3',gain:.8}]}};
 
