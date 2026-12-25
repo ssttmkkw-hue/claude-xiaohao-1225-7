@@ -47,7 +47,7 @@ body:not(.portrait):not(.nowords)[data-mode=story].started #letters::before{cont
 body.portrait .block{left:22px;right:22px;max-width:none;width:auto;bottom:auto;top:calc(var(--art,66%) + 2px);translate:none;text-align:start;--fs:calc(clamp(18px,2.45vh,25px)*var(--size));line-height:calc(var(--leading)*.84)}
 body.portrait .block::before{display:none}body.portrait .block.big{--fs:calc(clamp(27px,4.2vh,44px)*var(--size));line-height:1.1}body.portrait .block.huge{--fs:calc(clamp(34px,5.4vh,60px)*var(--size));line-height:1.04}
 body.portrait .block.whisper,body.portrait .block.small{--fs:calc(clamp(17px,2.2vh,22px)*var(--size))}
-body.portrait .block.long{--fs:calc(clamp(16.5px,2.08vh,22px)*var(--size));line-height:calc(var(--leading)*.80)}
+body.portrait .block.long{--fs:calc(clamp(17px,2.2vh,23px)*var(--size));line-height:calc(var(--leading)*.80)}
 body.portrait .block.leaf{top:calc(63% - 8px);left:14px;right:14px;padding:1em 1.1em 1.1em}body.portrait .block.c{text-align:center}
 body.portrait .block.onart{top:auto;bottom:calc(100% - var(--art,66%) + 20px)}body.portrait .block.mid{top:20%;bottom:auto}body.portrait .block.c.m{translate:none}body.portrait .block.big.long{--fs:calc(clamp(20px,2.9vh,29px)*var(--size));line-height:1.18}body.portrait .block.up{top:12%}
 /* ── places to touch ── */

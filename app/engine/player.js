@@ -68,6 +68,8 @@ class Player{
         const ent=this.easel.tex.get(q.img); if(ent&&ent.ok)this.views[im]={U:q.uv||LL.Easel.view(ent.w,ent.h,q.px[2],q.px[3],q.cam||[.5,.5,1]),px:q.px}; if(!this.easel.plane(q,this.tim))missing=true }
       $('#wait').classList.toggle('on',missing&&this.started&&(this.missFor=(this.missFor||0)+dt)>.7); if(!missing)this.missFor=0;
       if(run.over){this.over.save();run.over(e);this.over.restore()}
+      /* chapters part and meet in the dark, never with a jolt */
+      if(!obj&&this.mode==='story'&&this.clock.playing){const i=this.idx,d=this.scene.dur;LL.fx.wash(e,'#0b0908',Math.max(i>0?1-ramp(t,0,.95):0,i<this.scenes.length-1?ramp(t,d-.8,d-.04):0))}
       if(!obj&&this.mode==='story'&&this.started)this.letters.draw(c.text,t,this.prefs.follow);
       this.ui.hotspots(obj||this.mode!=='story'?[]:(c.hot||[]).filter(h=>t>=h.at&&t<(h.to||1e9)));
       this.easel.evict(this.dprMax>1.8?14:26); this.pace(dt);

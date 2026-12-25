@@ -149,3 +149,83 @@ Della: the same young woman as in reference della-window.png, exactly the same f
 ```text
 Still life: a set of three tortoise-shell hair combs, two side combs and one back comb, with small jewels along the rims, lying in torn plain brown wrapping paper on a dark wooden table. Lamplight glows amber through the shell. The combs are in the right half (50–85% of the width, 30–70% of the height); the left side is plain dark table.
 ```
+
+## jim-couch
+
+参考图：jim-door、together。
+
+```text
+Christmas Eve, one oil lamp. Jim: the same young man as in reference jim-face.png and jim-door.png, slim, clean-shaven, twenty-two, narrow face, dark curly hair, has tumbled down on the shabby old brown couch from together.png and put both hands under the back of his head; he looks up toward someone outside the picture on the left and smiles: tender, rueful, understanding everything. It is the only time he smiles that night. White shirt, dark waistcoat, loosened necktie, no overcoat. Behind the couch the window with snow falling in the blue night. Warm amber light. His head is at about 60% of the width and 36% of the height; everything important lies between 42% and 84% of the width; the left 38% is quiet and dark. Same painter and brushwork as the reference paintings. No text.
+```
+
+## della-ask
+
+参考图：della-window、della-short。
+
+```text
+Evening lamplight. Della: the same young woman as in reference della-window.png and della-short.png, exactly the same face and quiet grace, early twenties, slim, soft oval face, long neck, hazel-green eyes, dark natural brows, fair skin with faintly pink cheeks, worn cream high-collared blouse, long brown skirt, her chestnut hair cropped into short soft curls close to the head, ears and neck visible, no long hair, no bun. She stands close before her husband: one hand touches her own cropped curls without thinking, the other holds the front of his dark overcoat, her face raised to him, pleading and trying to smile. Of him only a dark shoulder and sleeve at the left edge of the group, no face. Amber light. She is right of centre (about 62% of the width) with face, hands and everything important between 42% and 84% of the width; the left 38% is quiet and dark. Same painter and brushwork as the reference paintings. No text.
+```
+
+## della-keep
+
+参考图：della-window、della-short、combs。
+
+```text
+Evening lamplight. Della: the same young woman as in reference della-window.png and della-short.png, exactly the same face and quiet grace, early twenties, slim, soft oval face, long neck, hazel-green eyes, dark natural brows, fair skin with faintly pink cheeks, worn cream high-collared blouse, her chestnut hair cropped into short soft curls close to the head, ears and neck visible, no long hair, no bun. She hugs a set of jewelled tortoise-shell hair combs (as in combs.png) to her breast with both hands, a little of the combs showing between her fingers, and looks up with eyes dim with tears and a brave smile. Amber light. The hands are well drawn, five fingers each. She is right of centre (about 62% of the width) with face, hands and everything important between 42% and 84% of the width; the left 38% is quiet and dark. Same painter and brushwork as the reference paintings. No text.
+```
+
+## della-search
+
+参考图：della-window、della-short、street。
+
+```text
+Christmas Eve, a snowy New York street about 1905 at dusk. Della: the same young woman as in reference della-window.png and della-short.png, exactly the same face and quiet grace, early twenties, slim, soft oval face, long neck, hazel-green eyes, dark natural brows, fair skin with faintly pink cheeks, worn old brown jacket and small old brown hat, her chestnut hair cropped into short soft curls close to the head, ears and neck visible, no long hair, no bun showing under the brim, a few snowflakes on her shoulders. She stands at the lit window of a jeweller's shop, looking in, radiant with hope, as happy as if she had wings. Warm light from the shop window on her face, blue-grey snow and blurred passers-by behind her. Inside the window only a few glints, no chain, no lettering. She is right of centre (about 62% of the width) with face, hands and everything important between 42% and 84% of the width; the left 38% is quiet and dark. Same painter and brushwork as the reference paintings. No text.
+```
+
+## della-out
+
+参考图：della-window、della-tear。
+
+```text
+Late afternoon, cold grey light at the head of a tenement stair. Della: the same young woman as in reference della-window.png and della-short.png, exactly the same face and quiet grace, early twenties, slim, soft oval face, long neck, hazel-green eyes, dark natural brows, fair skin with faintly pink cheeks. Before the haircut: a great mass of chestnut hair hastily pinned up under a small old brown hat, long strands escaping. Worn old brown jacket over the cream blouse, long brown skirt in a whirl of movement. About to run down the stairs, she glances back for an instant, a brilliant sparkle of tears still in her eyes. She is right of centre (about 62% of the width) with face, hands and everything important between 42% and 84% of the width; the left 38% is quiet and dark. Same painter and brushwork as the reference paintings. No text.
+```
+
+## welcome
+
+参考图：della-window、jim-door。
+
+```text
+An ordinary evening, months before Christmas, in a poor but tidy flat. Jim: the same young man as in reference jim-face.png and jim-door.png, slim, clean-shaven, twenty-two, narrow face, dark curly hair, just home, in his thin old overcoat, no snow. Della: the same young woman as in reference della-window.png and della-short.png, exactly the same face and quiet grace, early twenties, slim, soft oval face, long neck, hazel-green eyes, dark natural brows, fair skin with faintly pink cheeks, cream blouse and brown skirt, her long chestnut hair piled high and heavy on her head, has risen on tiptoe and thrown her arms round his neck. Both are laughing quietly. Soft warm daylight, lighter and happier than the other paintings, tender and restrained. His face and her profile are both visible, between 46% and 76% of the width and 18% and 45% of the height; the left 40% is a quiet dim wall. Same painter and brushwork as the reference paintings. No text.
+```
+
+## vestibule
+
+参考图：della-window（只取画风和色调）。
+
+```text
+The vestibule of a shabby New York apartment house, about 1905, winter. On the peeling grey-green wall an old brass letter-box and beside it a worn electric bell button; cold grey light through the glass of the street door. Nobody there. No card, no lettering, no numbers. Letter-box and bell between 48% and 78% of the width and 25% and 65% of the height; the left 40% is quiet dark wall. Same painter and brushwork as the reference painting.
+```
+
+## flat
+
+参考图：现在的 flat（只取布局）、della-window（画风和色调）。
+
+```text
+Repaint this room in the manner and the muted grey-green palette of della-window.png, keeping the layout of flat.png exactly: two tall windows with thin muslin curtains (left window 26% to 43% of the width, right window 57% to 75%), between them one very narrow tall pier-glass in a thin worn gilt frame (at 50% of the width, 12% to 55% of the height) that plainly reflects the dim room; shabby brown couch at the left, small wooden table and one chair before the windows, black iron stove at the right, worn dull-red carpet, faded wallpaper. Cold winter daylight, nobody there. Colours subdued, nothing bright. No text.
+```
+
+## flat-night
+
+参考图：新的 flat、together（色调）。
+
+```text
+The same room as the new flat.png, exactly the same framing and every object in the same place, now at night: snow falling in the deep blue dark outside the windows, one oil lamp on the small table throwing a circle of amber light, the corners in warm brown shadow, as in together.png. Colours subdued, the carpet a dark dull red. Nobody there. No text.
+```
+
+## jim-face
+
+参考图：现在的 jim-face、jim-door。
+
+```text
+Repaint this portrait in the manner of jim-door.png. Exactly the same young man, the same angle, size and position (centre of the face at 29% of the width and 38% of the height), the same serious look to the right that cannot be read. Natural skin in warm lamplight instead of yellow, clearer drawing of eyes and mouth, thin old dark overcoat, white collar. Quiet warm-grey wall behind, empty on the right. No text.
+```

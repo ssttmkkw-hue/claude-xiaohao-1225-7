@@ -50,3 +50,5 @@ All SIL Open Font License 1.1: Sorts Mill Goudy and Goudy Bookletter 1911 (Barry
 ## Code
 
 Everything in `app/`, `experiments/` and `tools/` was written for this project. The app has no third-party JavaScript.
+
+`ground.webp` is an early locally made painting of the lamplit room, used only far out of focus as the dark surface under the coins, the card and the watch.

@@ -35,8 +35,8 @@ Oil on canvas, New York, about 1905: tonal, quiet, visible brushwork without hea
 | X | Seven O'Clock | the same room by lamplight; the stove; Della |
 | XI | The Door | Jim; Della; Jim |
 | XII | Ten Seconds | the embrace; ten seconds of a coffee pot; the combs |
-| XIII | Give Me Your Watch | their faces; the chain; the watch fades on "sold" and its ticking stops; the two together |
-| XIV | The Magi | the desert; the two together; the house in the snow |
+| XIII | Give Me Your Watch | their faces; the chain; Jim on the couch; the watch fades on "sold" and its ticking stops; the stove; the two together while the music plays |
+| XIV | The Magi | the desert; the embrace; the house in the snow |
 
 ## Rules kept throughout
 
@@ -46,3 +46,13 @@ Oil on canvas, New York, about 1905: tonal, quiet, visible brushwork without hea
 - Silence is scored: after the last cut of the shears, and for four seconds after "I sold the watch to get the money to buy your combs."
 - Every touchable thing is optional and nothing is counted, scored or withheld.
 - The text on the stage is always the printed text, whole, in order.
+
+## Pacing
+
+The whole story is photographed every six seconds on an upright phone and read as a contact sheet. Two rounds of that set these rules:
+
+- The picture belongs to the sentence being spoken. King Solomon gets Jim's watch, not Della.
+- One picture does not stay past about twenty seconds without coming nearer or giving way.
+- The visiting card of chapter II is drawn in code: "Dillingham" blurs and draws in to a "D." as the narrator says so.
+- Chapters part and meet in the dark, in under a second.
+- Pictures still to be painted are stood in for by finished ones (`standin` in `work.js`); they give way by themselves on delivery.
