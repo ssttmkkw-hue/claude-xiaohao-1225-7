@@ -14,7 +14,7 @@ const breath=[.55,.9,.3,.004];
 const della=(at,z0,z1,len,o={})=>hold(at,'della-short',D(z0),D(z1),len,Object.assign({grade:amber,breathe:breath,x:1.3},o));
 const long=(at,z0,z1,len,o={})=>hold(at,'della-bright',D(z0),D(z1),len,Object.assign({grade:grey,breathe:breath,x:1.6},o));
 const jim=(at,z0,z1,len,o={})=>hold(at,'jim-face',J(z0),J(z1),len,Object.assign({grade:[.90,.95,.03,1.04],breathe:[.28,.9,.3,.003],x:1.3},o));
-const mood=(n,k=1)=>({img:n,rect:W.rects[n],k});
+const mood=(n,k=1)=>W.rects[n]?{img:n,rect:W.rects[n],k}:null; /* no such expression yet: the resting face */
 const cloth=(e,a=1,o={})=>Object.assign({img:'velvet',a,cam:[.5,.5,1.1],vig:.75,lamp:[.4,.28,.75,.75],amb:[.2,.21,.3],grade:[.9,.85,0,1.04],par:e.par(.5),fade:e.portrait?.16:0},o);
 const coinSfx=(at,i,g=.6,pan=0)=>({at,path:`coin${1+i%5}.mp3`,gain:g,pan});
 const speech=(id,who,x={})=>Object.assign({ids:[].concat(id),speaker:who},x,{cls:('speech '+(x.side||'')).trim()});

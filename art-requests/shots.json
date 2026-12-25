@@ -2,6 +2,64 @@
  "faceRule": "坐标都是整幅画的比例，左上角为 (0,0)",
  "shots": [
   {
+   "name": "della-bright",
+   "size": [
+    1920,
+    1080
+   ],
+   "status": "redo",
+   "scene": "III–VIII",
+   "picture": "新的女主母版，剪发前。二十出头，好看，让人第一眼就喜欢：柔和的鹅蛋脸，清亮的大眼睛，自然的淡眉，嘴角有一点点笑意，皮肤干净透亮、脸颊微粉。栗色长发松松盘起，耳边落下几缕。旧米白高领衬衫。冬天的窗光从左边来。",
+   "must": "眼睛和脸的位置按 art-requests/reference/della-layout.png：近侧的眼睛在 (0.62,0.41)，远侧的眼睛在 (0.52,0.43)，鼻尖约 (0.56,0.54)，嘴约 (0.58,0.64)，下巴约 (0.60,0.76)；左边 40% 是安静的暗墙，留给文字"
+  },
+  {
+   "name": "della-short",
+   "size": [
+    1920,
+    1080
+   ],
+   "status": "redo",
+   "scene": "VIII–XIII",
+   "picture": "同一个人、同一张脸、同一个构图，只是头发变成贴头的短卷，露出耳朵和脖子。短发也要好看：清秀、灵气，不是狼狈。",
+   "must": "由定稿的 della-bright 改出来，只改头发；眼睛、五官、衣领、背景不动"
+  },
+  {
+   "name": "short-plead",
+   "size": [
+    1920,
+    1080
+   ],
+   "status": "redo",
+   "scene": "XI–XII",
+   "picture": "短发黛拉的表情：恳求，眉头轻轻抬起，嘴唇微张在说话。收着演。",
+   "must": "由 della-short 改出来，只改眉、眼、嘴；其余逐像素不动，交整幅画",
+   "over": "della-short",
+   "rect": [
+    0.40556,
+    0.14943,
+    0.3564,
+    0.71264
+   ]
+  },
+  {
+   "name": "short-dim",
+   "size": [
+    1920,
+    1080
+   ],
+   "status": "redo",
+   "scene": "XI–XII",
+   "picture": "短发黛拉的表情：眼里含着泪，却在微笑。全书最动人的一张脸，收着演。",
+   "must": "由 della-short 改出来，只改眉、眼、嘴；其余逐像素不动，交整幅画",
+   "over": "della-short",
+   "rect": [
+    0.40556,
+    0.14943,
+    0.3564,
+    0.71264
+   ]
+  },
+  {
    "name": "della-window",
    "size": [
     1920,
@@ -115,28 +173,6 @@
    "note": "现稿气氛很好，只是亮了很多扇窗"
   },
   {
-   "name": "della-bright",
-   "size": [
-    1920,
-    1080
-   ],
-   "status": "done",
-   "scene": "III–VIII",
-   "picture": "母版：剪发前的 Della，近景，长发盘起",
-   "must": "所有新画都以它为准"
-  },
-  {
-   "name": "della-short",
-   "size": [
-    1920,
-    1080
-   ],
-   "status": "done",
-   "scene": "VIII–XIII",
-   "picture": "母版：剪发后的 Della，同一张脸，贴头短卷",
-   "must": "所有新画都以它为准"
-  },
-  {
    "name": "jim-face",
    "size": [
     1920,
@@ -146,42 +182,6 @@
    "scene": "III、XI–XIII",
    "picture": "母版：Jim，近景，旧深色大衣",
    "must": "所有新画都以它为准"
-  },
-  {
-   "name": "short-plead",
-   "size": [
-    1920,
-    1080
-   ],
-   "status": "done",
-   "scene": "XI–XII",
-   "picture": "Della 剪发后的表情：恳求",
-   "must": "与 della-short 逐像素对齐",
-   "over": "della-short",
-   "rect": [
-    0.40556,
-    0.14943,
-    0.3564,
-    0.71264
-   ]
-  },
-  {
-   "name": "short-dim",
-   "size": [
-    1920,
-    1080
-   ],
-   "status": "done",
-   "scene": "XI–XII",
-   "picture": "Della 剪发后的表情：眼里含泪的微笑",
-   "must": "与 della-short 逐像素对齐",
-   "over": "della-short",
-   "rect": [
-    0.40556,
-    0.14943,
-    0.3564,
-    0.71264
-   ]
   },
   {
    "name": "street",

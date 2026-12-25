@@ -2,7 +2,7 @@
 
 ## Known limits
 
-**Seven paintings are still to come.** Existing ones stand in for them, so some passages show the same portrait or room for longer than intended. The list is in `ART_BRIEF.md`.
+**Seven paintings are still to come, and Della's portraits are to be repainted.** Existing ones stand in for them, so some passages show the same portrait or room for longer than intended. The list is in `ART_BRIEF.md`.
 
 **The voice is synthetic.** It was directed sentence by sentence and checked word by word, but it is not a human performance. It is the first thing a listener will notice and the first thing worth replacing. See "Replacing the narration" in `architecture.md`.
 
