@@ -44,6 +44,7 @@ Changing edition keeps your place. So does closing the page.
 
 - [Creative direction and scene plan](docs/creative-direction.md)
 - [Architecture, and how to replace the narration](docs/architecture.md)
+- [微信里的网页：分享卡片、朋友圈和播放](docs/wechat-notes.md)
 - [The text and its collation](docs/text-collation.md)
 - [Assets and licences](docs/assets-and-licences.md)
 - [What was tested, and how](docs/verification.md)
