@@ -24,17 +24,17 @@ Oil on canvas, New York, about 1905: tonal, quiet, visible brushwork without hea
 |---|---|---|
 | — | Title | the house in the snow |
 | I | One Dollar and Eighty-Seven Cents | the coins, falling as they are named; Della counting |
-| II | A Furnished Flat | the room |
+| II | A Furnished Flat | the room; the letter-box; the visiting card; Jim called "Jim" and hugged |
 | III | A Grey Cat, a Grey Fence | Della at the window; then Jim, the one warm thought |
 | IV | The Pier-Glass | the room, Della, her hair let down |
 | V | Two Possessions | his watch opens; her hair |
 | VI | The Cascade | her hair; her face, and one tear |
-| VII | Christmas Eve | the street, 26 seconds without words, music |
+| VII | Christmas Eve | Della in hat and jacket on the stairs; the street, 26 seconds without words, music |
 | VIII | Mme. Sofronie | two faces in turn; the light goes down for the shears and comes up on short curls |
-| IX | On Rosy Wings | the street; the chain; the watch |
+| IX | On Rosy Wings | the street; Della at the shop window; the chain; the watch |
 | X | Seven O'Clock | the same room by lamplight; the stove; Della |
 | XI | The Door | Jim; Della; Jim |
-| XII | Ten Seconds | the embrace; ten seconds of a coffee pot; the combs |
+| XII | Ten Seconds | the embrace; ten seconds of a coffee pot; the combs; the long hair remembered; the combs held close |
 | XIII | Give Me Your Watch | their faces; the chain; Jim on the couch; the watch fades on "sold" and its ticking stops; the stove; the two together while the music plays |
 | XIV | The Magi | the desert; the embrace; the house in the snow |
 
@@ -55,4 +55,4 @@ The whole story is photographed every six seconds on an upright phone and read a
 - One picture does not stay past about twenty seconds without coming nearer or giving way.
 - The visiting card of chapter II is drawn in code: "Dillingham" blurs and draws in to a "D." as the narrator says so.
 - Chapters part and meet in the dark, in under a second.
-- Pictures still to be painted are stood in for by finished ones (`standin` in `work.js`); they give way by themselves on delivery.
+- Every picture the story asks for is painted. If one goes missing, a finished one stands in for it (`standin` in `work.js`).
