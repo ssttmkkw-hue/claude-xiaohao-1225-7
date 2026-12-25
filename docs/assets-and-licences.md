@@ -23,7 +23,7 @@ The original build used local tools. The Della portraits below used hosted image
 | | |
 |---|---|
 | Paintings | Made for this edition with Stable Diffusion XL base 1.0 (CreativeML Open RAIL++-M licence), run locally on CPU, from written shot descriptions; several from underpaintings and masks drawn for the purpose. Selected, retouched and combined by hand-written scripts in `tools/art`. |
-| Della | The window painting (`della-window`), chosen by the owner as her likeness, and three unused candidates were generated with OpenAI image generation in Codex under the applicable OpenAI service terms. The PNGs are preserved in `art-requests/reference/`. |
+| Della | The window painting (`della-window`), chosen by the owner as her likeness, three unused candidates, and the six pictures of her with long hair were delivered from Codex, generated with OpenAI image generation in Codex under the applicable OpenAI service terms. The PNGs are preserved in `art-requests/reference/`. |
 | Enlarging | Real-ESRGAN `realesr-general-x4v3` (BSD-3-Clause), blended with an ordinary enlargement. |
 | Depth maps | Depth Anything V2 Small (Apache-2.0). |
 | Coins, watch, chain, strap | Computed by `tools/art/sculpt.py`. The coin faces are simplified designs, not reproductions of United States coinage. |

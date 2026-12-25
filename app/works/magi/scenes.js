@@ -7,7 +7,7 @@ const amber=[1.02,1,.14,1.03],cold=[.66,.90,-.14,1.04],grey=[.72,.94,-.10,1.03];
 /* where a face stands on its wide canvas, and the camera that leaves room beside it for words: D Della, J Jim; [wide, upright] */
 const D=(z,y=.46)=>[[.571-.13/z,y,z],[.571,y,z]],J=(z,y=.42)=>[[.281+.15/z,y,z],[.290,y,z]];
 /* pictures whose figure stands to one side: where an upright screen should look */
-const FIG={'della-count':.62,'della-window':.65,'della-glass':.62,'della-long':.62,'della-tear':.62,'della-shop':.62,'della-curls':.62,'della-wait':.62,'della-gift':.62,cascade:.62,'jim-door':.36,combs:.68};
+const FIG={'della-count':.62,'della-window':.65,'della-glass':.68,'della-long':.60,'della-tear':.68,'della-shop':.60,'della-curls':.62,'della-wait':.62,'della-gift':.62,cascade:.60,'jim-door':.36,combs:.68};
 /* one picture, held: from one framing to another, very slowly */
 const hold=(at,img,A,B,len,o={})=>{const w=Array.isArray(A[0]);return Object.assign({at,img,x:2,vig:.35,cam:[[0,w?A[0]:A],[len,w?B[0]:B]],pcam:o.up?[[0,o.up[0]],[len,o.up[1]]]:w?[[0,A[1]],[len,B[1]]]:FIG[img]?[[0,[FIG[img],A[1],1]],[len,[FIG[img],B[1],1.08]]]:null},o)};
 const breath=[.55,.9,.3,.004];
@@ -84,7 +84,7 @@ S.possessions=(T,pl)=>{const w=T.s('p8s2')-.7,op=T.w('p8s2','gold')-.2,h=T.s('p8
 /* ═══ VI. The cascade, and one tear (painted, so it stays with the face) ═══ */
 S.cascade=(T,pl)=>{const up=T.s('p9s3')-.4,tr=T.s('p9s4')-.5,sp=T.w('p9s4','splashed');
   return{pictures:['cascade','della-tear'],bedList:['room.mp3'],
-   planes(e){const t=e.t;return shots(e,[hold(0,'cascade',[.5,.28,1.30],[.5,.60,1.12],up,{sway:1.4,glow:.3,grade:[1.05,1.02,.10,1.03]}),hold(up,'della-tear',[.5,.46,1.03],[.52,.42,1.16],T.dur-up,{x:1.8,breathe:[.5,.75,.25,.003]})])},
+   planes(e){const t=e.t;return shots(e,[hold(0,'cascade',[.52,.30,1.22],[.5,.5,1.02],up,{up:[[.60,.32,1.18],[.60,.5,1.0]],sway:1.4,glow:.3,grade:[1.05,1.02,.10,1.03]}),hold(up,'della-tear',[.5,.46,1.03],[.52,.42,1.16],T.dur-up,{x:1.8,breathe:[.5,.75,.25,.003]})])},
    text:[{ids:['p9s1'],cls:'',tail:.6},{ids:['p9s2'],cls:'',tail:.7},{ids:['p9s3'],cls:'',tail:.4},{ids:['p9s4'],cls:'',tail:2.0}],
    beds:t=>({'room.mp3':.6}),cues:[{path:'cascade.mp3',at:.1,len:tr-.6,gain:.95,fade:1.0}],sfx:[{at:up,path:'cloth.mp3',gain:.7},{at:up+.9,path:'cloth.mp3',gain:.5,rate:1.15},{at:sp,path:'tear-drop.mp3',gain:.8},{at:sp+1.25,path:'tear-drop.mp3',gain:.55,rate:1.08}]}};
 
