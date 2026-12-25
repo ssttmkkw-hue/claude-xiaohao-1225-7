@@ -29,6 +29,8 @@ Scripts are in `tools/verify`. All ran in headless Chromium with software graphi
 
 **Coming in**: `entering.cjs`, seven cases, all pass. Opening the book fills the screen from the reader's own tap, then locks a phone upright. Tried as a phone (open, only listen, only read), a WeChat-like browser that refuses the lock, an iPhone-like one without full screen, one that refuses everything, and a desktop. The story plays in every case and goes on after leaving full screen. These are imitations in Chromium; real phones and WeChat itself have not been tried.
 
+**Coming back**: `returning.cjs`, all pass. If the page is reloaded under the reader within half an hour (the hosted page was updated, or the phone dropped it), it opens on the same moment with one button to go on, in the same edition, instead of on the cover. Later than that the cover offers the place. Every scene was also run across its last second into the next one, up to the end of the story.
+
 **Bad days**: `hardship.cjs`, eight cases, all kept playing with the words lit.
 
 | Case | Time from "Open the book" to speech |

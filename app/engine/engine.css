@@ -64,6 +64,9 @@ body.portrait .block.onart{top:auto;bottom:calc(100% - var(--art,66%) + 20px)}bo
 .lead{border:1px solid #e9cf96aa;padding:13px 28px 12px;font-size:20px;color:#f6e3b8;background:#1b2a22cc;border-radius:2px;box-shadow:0 0 0 4px #0002,0 8px 30px #0006;transition:.3s}.lead:hover{background:#26392fe6;border-color:#f6e3b8}
 #resume{padding:10px;color:#e9d9b5}#resume em{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .fine{font-size:16px;line-height:1.5;margin-top:.6em;color:#e6d6b4;text-shadow:0 1px 6px #000}
+body.back #cover{transition:none}
+#back{position:fixed;inset:0;display:none;place-content:center;justify-items:center;gap:10px;text-align:center;background:rgb(12 8 6/.66);color:var(--ivory2);font-size:19px;padding:24px 24px 170px;z-index:4}body.back #back{display:grid}body.back #letters{visibility:hidden}
+#back p{margin:0;font-style:italic}#back h2{margin:0 0 .5em;font:400 clamp(30px,8vw,46px)/1.1 Bookletter,Goudy,serif;color:#e9cf96}#over-again{min-height:44px;padding:8px 14px;color:#e9d9b5;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 /* ── transport ── */
 #bar{position:fixed;left:0;right:0;bottom:0;padding:26px max(22px,var(--sar)) calc(10px + var(--sab)) max(22px,var(--sal));background:linear-gradient(transparent,rgb(12 8 6/.78) 45%);opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s;pointer-events:none;z-index:5}
 .started.awake #bar,.started:not(.playing) #bar,.started #bar:focus-within,body[data-mode=read] #bar,body[data-mode=gallery] #bar{opacity:1;transform:none;pointer-events:auto}body.object #bar,body.epilogue #bar{opacity:0!important;pointer-events:none!important}

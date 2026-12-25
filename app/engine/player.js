@@ -32,7 +32,7 @@ class Player{
     const voice=this.clock.open(this.voiceURL(i),s.dur,clamp(t,0,s.dur-.05)); this.preload(i); this.sync(); this.ui.sceneChanged(); this.save();
     await voice; if(this.idx!==i)return; clearTimeout(this.ahead); this.ahead=setTimeout(()=>{this.preload(i+1);if(this.scenes[i+1])LL.blob(this.voiceURL(i+1)).catch(()=>{});this.trim()},1500);
   }
-  trim(){const keep=new Set();for(const j of[this.idx-1,this.idx,this.idx+1]){const c=this.compiled.get(j);if(c){[...c.cues,...c.sfx].forEach(q=>keep.add(q.path));(c.bedList||[]).forEach(b=>keep.add(this.work.base+'audio/'+b))}}this.mixer.drop(keep)}
+  trim(){const keep=new Set();for(const j of[this.idx,this.idx+1]){const c=this.compiled.get(j);if(c){[...c.cues,...c.sfx].forEach(q=>keep.add(q.path));(c.bedList||[]).forEach(b=>keep.add(this.work.base+'audio/'+b))}}this.mixer.drop(keep)}
   play(){this.mixer.unlock(); if(this.finished){this.go(0,0,true);return} this.closeObject(); this.clock.go(); this.preload(this.idx); this.sync()}
   pause(){this.clock.stop();this.save();this.sync()}
   toggle(){this.clock.playing?this.pause():this.play()}
@@ -43,8 +43,8 @@ class Player{
     if(d<0){ if(k>=0&&t-its[k].t0>1.6)return this.seek(its[k].t0-.1); if(k>0)return this.seek(its[k-1].t0-.1); if(this.idx>0){const p=this.scenes[this.idx-1],l=p.items.filter(i=>i.kind!=='hold').pop();return this.go(this.idx-1,l?l.t0-.1:0)} return this.seek(0)}
     if(d===0)return this.seek(k>=0?its[k].t0-.1:0); if(k+1<its.length)return this.seek(its[k+1].t0-.1); if(this.idx<this.scenes.length-1)this.go(this.idx+1) }
   goSentence(id,play){const i=this.scenes.findIndex(s=>s.M.by[id]);if(i<0)return;const t=Math.max(0,this.scenes[i].M.s(id)-.1);if(play)this.mixer.unlock();i===this.idx?this.seek(t):this.go(i,t,play||this.clock.playing);if(play&&!this.clock.playing)this.play()}
-  save(){if(this.started)store.set(this.key+'pos',{s:this.scene.id,t:+this.clock.t.toFixed(2),at:Date.now()})}
-  sync(){document.body.classList.toggle('playing',this.clock.playing);this.ui&&this.ui.sync()}
+  save(){if(this.started&&!this.finished)store.set(this.key+'pos',{s:this.scene.id,t:+this.clock.t.toFixed(2),m:this.mode,at:Date.now()})}
+  sync(){document.body.classList.toggle('playing',this.clock.playing);if(this.clock.playing)document.body.classList.remove('back');this.ui&&this.ui.sync()}
   /* ── the frame ── */
   frame(now){ requestAnimationFrame(this.frame); if(document.hidden)return; this.step(now) }
   step(now,hidden){
@@ -81,6 +81,8 @@ class Player{
   openObject(id){ const o=this.work.objects[id]; if(!o)return; this.mixer.unlock(); this.resume=this.clock.playing; this.pause(); this.object=Object.assign(Object.create(o),{st:{},born:performance.now()}); if(this.object.start)this.object.start(this); (o.pictures||[]).forEach(n=>this.pic(n).forEach(x=>this.easel.load(x))); document.body.classList.add('object'); this.ui.objectOpened(id,o) }
   closeObject(){ if(!this.object)return; this.object=null; document.body.classList.remove('object'); this.ui.objectClosed(); if(this.resume){this.resume=false;this.play()} }
   setMode(m){ if(m===this.mode)return; if(this.object){this.resume=false;this.closeObject()} this.mode=m; document.body.dataset.mode=m; this.letters.clear(); this.resize(); this.ui.modeChanged(m); this.sync() }
+  /* the page was reloaded under the reader (a new version, or a phone short of memory): back to the same moment, waiting for one tap */
+  back(at){ const i=this.scenes.findIndex(s=>s.id===at.s); if(this.started||i<0)return; this.started=true; document.body.classList.add('started'); this.go(i,at.t,false); if(at.m&&at.m!==this.mode)this.setMode(at.m); if(this.mode==='story'||this.mode==='audio'){document.querySelector('#back h2').textContent=this.scene.title;document.body.classList.add('back')} }
   begin(at){ this.mixer.unlock(); this.started=true; document.body.classList.add('started'); if(at){const i=this.scenes.findIndex(s=>s.id===at.s);this.go(Math.max(0,i),at.t,true)}else this.go(0,0,true) }
 }
 LL.Player=Player;
