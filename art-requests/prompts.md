@@ -10,11 +10,7 @@ Oil painting on canvas, New York around 1905, quiet realism, soft natural light,
 
 ## della-bright
 
-三个候选用同一段提示词，只让长相不同。
-
-```text
-Close head-and-shoulders portrait, 16:9 wide canvas. Della: a lovely slim young woman in her early twenties, soft oval face, large clear bright eyes, natural soft eyebrows, clean luminous skin with faintly pink cheeks, tender expression with a hint of spirit, worn cream high-collared blouse, long chestnut hair loosely pinned up with a few strands by the ears, the faintest beginning of a smile, looking at us, three-quarter view facing left. Her head is right of centre (face centred at about 58% of the width); the left 40% is a plain dark olive-brown wall. Cool winter window light from the left.
-```
+已定稿，直接使用 [窗前原图](reference/della-bright.png)。保留向右侧望的角度、自然微张的嘴唇和冬日窗光。旧版朝向读者的近景提示词已停用。
 
 ## della-short
 
@@ -42,11 +38,7 @@ Edit the given painting. Change only the eyebrows, eyes and mouth: eyes glisteni
 
 ## della-window
 
-参考图：新的 della-bright。
-
-```text
-Della: a lovely slim young woman in her early twenties, soft oval face, large clear bright eyes, natural soft eyebrows, clean luminous skin with faintly pink cheeks, tender expression with a hint of spirit, worn cream high-collared blouse, long chestnut hair pinned up, standing at a tall window with thin worn curtains in a poor furnished flat, looking out sideways, one hand on the window frame. Flat grey winter daylight on half her face, almost colourless. She stands right of centre (about 62% of the width); the left 40% is a plain dim wall. Outside only a blurred grey wall and fence.
-```
+与 `della-bright` 使用同一份原图，保留手搭窗框的完整构图。
 
 ## cascade
 

@@ -1,6 +1,6 @@
 # Assets and licences
 
-Everything was made or run on the build machine. No hosted or metered AI service was called at any point.
+The original build used local tools. The Della portraits below used hosted image generation.
 
 ## Text
 
@@ -23,6 +23,7 @@ Everything was made or run on the build machine. No hosted or metered AI service
 | | |
 |---|---|
 | Paintings | Made for this edition with Stable Diffusion XL base 1.0 (CreativeML Open RAIL++-M licence), run locally on CPU, from written shot descriptions; several from underpaintings and masks drawn for the purpose. Selected, retouched and combined by hand-written scripts in `tools/art`. |
+| Della | The owner selected the original window painting for both `della-window` and `della-bright`. It and the portrait candidates were generated with OpenAI image generation in Codex under the applicable OpenAI service terms. The selected PNG is preserved in `art-requests/reference/`. |
 | Enlarging | Real-ESRGAN `realesr-general-x4v3` (BSD-3-Clause), blended with an ordinary enlargement. |
 | Depth maps | Depth Anything V2 Small (Apache-2.0). |
 | Coins, watch, chain, strap | Computed by `tools/art/sculpt.py`. The coin faces are simplified designs, not reproductions of United States coinage. |
