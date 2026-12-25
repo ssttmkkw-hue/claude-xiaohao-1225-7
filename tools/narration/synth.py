@@ -1,6 +1,7 @@
 """Synthesise the narration locally with Kokoro-82M (Apache-2.0) and derive word timings from the model's own durations.
 usage: synth.py <kokoro.onnx> <voices.bin> <cache dir> [scene ...]"""
 import sys,os,json,re,hashlib,numpy as np,onnx,onnxruntime as ort,soundfile as sf
+from scipy.signal import resample_poly
 from parse import load,ROOT
 from g2p import g2p,words
 MODEL,VOICES,CACHE=sys.argv[1:4]; only=sys.argv[4:]
@@ -14,14 +15,25 @@ import kokoro_onnx
 VOC=json.load(open(os.path.join(os.path.dirname(kokoro_onnx.__file__),'config.json')))['vocab']
 V=np.load(VOICES)
 mix=lambda **k:sum(V[n]*w for n,w in k.items())
-# The cast. One storyteller carries the book; Jim and Madame borrow other voices for their own lines only.
-CAST={'narrator':(mix(af_heart=.8,af_bella=.2),1.0),'jim':(mix(am_michael=.75,am_fenrir=.25),1.0),'madame':(mix(af_kore=.45,bf_emma=.55),.93),'prayer':(mix(af_heart=.62,af_nicole=.38),.9)}
+# The cast. One storyteller carries the book; Della, Jim and Madame have voices of their own for what they say themselves.
+# A third number lifts the whole voice, pitch and resonance together: Della is younger and brighter than the storyteller.
+CAST={'narrator':(mix(af_heart=.8,af_bella=.2),1.0),'jim':(mix(am_michael=.75,am_fenrir=.25),1.0),'madame':(mix(af_kore=.45,bf_emma=.55),.93),'della':(mix(af_jessica=.5,bf_alice=.5),1.0,1.08),'prayer':(mix(af_jessica=.35,bf_alice=.35,af_nicole=.3),.95,1.08)}
+# How a line is said where the printed punctuation is quieter than the feeling. The page always shows O. Henry's own; the words never change.
+SAID={'della':[('darling,"','darling!"'),('that way.','that way!'),("let's be happy.","let's be happy!"),('to find it.','to find it!'),('dandy, Jim?','dandy--Jim?'),('Give me your watch.','Give me your watch!')],
+ 'jim':[('cut off your','cut off--your'),('You say your','You say--your')]}
+def said(text,voice):
+    t=text
+    for a,b in SAID.get(voice,[]): t=t.replace(a,b)
+    assert len(words(t))==len(words(text)); return t
 def say(ph,voice,speed):
-    key=hashlib.sha1(f'{ph}|{voice}|{speed}|v3'.encode()).hexdigest()[:16]; f=f'{CACHE}/{key}.npz'
+    vec,sm,*up=CAST[voice]; up=up[0] if up else 1
+    key=hashlib.sha1(f'{ph}|{voice}|{speed}|v3{f"|{up}|{vec.sum():.4f}" if up!=1 else ""}'.encode()).hexdigest()[:16]; f=f'{CACHE}/{key}.npz'
     if os.path.exists(f): z=np.load(f); return z['a'],z['d']
-    ids=[VOC[c] for c in ph]; vec,sm=CAST[voice]
-    a,d=S.run(['audio','/encoder/Clip_output_0'],{'tokens':np.array([[0,*ids,0]],dtype=np.int64),'style':vec[min(len(ids),509)].astype(np.float32),'speed':np.array([speed*sm],dtype=np.float32)})
-    a=a.ravel();d=d.ravel(); np.savez(f,a=a,d=d); return a,d
+    ids=[VOC[c] for c in ph]; 
+    a,d=S.run(['audio','/encoder/Clip_output_0'],{'tokens':np.array([[0,*ids,0]],dtype=np.int64),'style':vec[min(len(ids),509)].astype(np.float32),'speed':np.array([speed*sm/up],dtype=np.float32)})
+    a=a.ravel();d=d.ravel()
+    if up!=1: a,d=resample_poly(a,100,round(100*up)).astype(np.float32),d/up
+    np.savez(f,a=a,d=d); return a,d
 def clean(ph,own):
     o=[(c,w) for c,w in zip(ph,own) if c in VOC]; return ''.join(c for c,_ in o),[w for _,w in o]
 def level(a,target=-21.0):
@@ -32,6 +44,41 @@ def quiet(a,t,lo,hi):
     i,j=int(max(0,t-lo)*SR),int(min(len(a)/SR,t+hi)*SR); 
     if j-i<600: return t
     e=np.convolve(a[i:j]**2,np.ones(480)/480,'same'); return (i+int(np.argmin(e)))/SR
+OPEN=set('AIOWYaiuæɑɔəɛɜɪʊʌᵊɚɐ'); SOFT=OPEN|set('ɹlmnŋwjT')
+def unhiss(a,ph,d,v):
+    """These blends add a stray 's' of about a tenth of a second where a phrase opens on a vowel or closes on a voiced sound
+    ("hair?" -> "hairs?"). Silence that and only that: hiss that touches the voice, on the pause side of it. A real s is left alone."""
+    if v not in('della','madame'): return a
+    n,h=240,60; m=(len(a)-n)//h; X=np.lib.stride_tricks.sliding_window_view(a,n)[::h][:m]; F=np.abs(np.fft.rfft(X*np.hanning(n)))**2; e=F.sum(1)+1e-12; r=F[:,40:].sum(1)/e; top=e.max()
+    voice=(r<.25)&(e>top*.012); air=(r>=.25)&(e>top*2e-5); sound=(e>top*2e-5)&~voice; hum=(F[:,:10].sum(1)>.985*e)&voice; ts=np.concatenate([[0],np.cumsum(d)])*600/h; g=np.ones(len(a),np.float32); a=a.copy()
+    say_=[i for i,c in enumerate(ph) if c.isalpha() and c not in 'ˈˌː']
+    def mute(x,y,left):                      # frames x..y; a short fade on the side of the voice
+        x,y=x*h+n//2,y*h+n//2; g[x:y]=0; k=min(240,y-x)
+        if left: g[max(0,x-480):x]*=np.linspace(1,0,min(x,480))**.5
+        else: g[y-k:y]=np.linspace(0,1,k)
+    for q in range(len(say_)+1):
+        p=say_[q-1] if q else None; nx=say_[q] if q<len(say_) else None
+        if p is not None and nx is not None and not any(c in ',.;:!?—…' for c in ph[p+1:nx]): continue
+        lo=0 if p is None else int(ts[p+1]); hi=m if nx is None else int(ts[nx+2]); 
+        a0=0 if p is None else int(ts[p+2]); b0=m if nx is None else int(ts[nx+1]); mid=lo if p is None else hi if nx is None else (a0+b0)//2
+        if p is not None and ph[p] in SOFT:
+            w=np.nonzero(voice[lo:mid])[0]
+            if len(w):
+                x=lo+w[-1]+1; f=np.nonzero(air[x:min(x+24,mid)])[0]      # a short dip may lie between the voice and the hiss
+                if len(f):
+                    x=y=x+f[0]
+                    while y<min(mid,m) and sound[y]: y+=1
+                    if air[x:y].sum()>6: mute(x,y,True)
+        if nx is not None and ph[nx] in OPEN:
+            w=np.nonzero(voice[mid:hi])[0]
+            if len(w):
+                y=x=mid+w[0]
+                while x>mid and sound[x-1]: x-=1
+                if air[x:y].sum()<=6: x=y
+                z=np.nonzero(hum[y:y+48])[0]                             # "Oh" must not begin with a hum, or it is heard as "No"
+                if ph[nx]=='O' and len(z)>8 and not hum[y+z[-1]+1:y+z[-1]+9].any(): y+=z[-1]+1
+                if y>x: mute(x,y,False)
+    return a*g
 def scene(sc):
     out=[];pos=0;items=[];its=sc['items'];k=0
     def put(x):
@@ -46,7 +93,7 @@ def scene(sc):
         if len(it['spans'])>1:          # voice change inside a sentence
             rec=dict(id=it['id'],kind='sent',para=it['para'],text=it['text'],t0=pos/SR,w=[]); base=0;nw=0
             for n,(v,tx) in enumerate(it['spans']):
-                ph,own,oov=g2p(tx); assert not oov,oov; ph,own=clean(ph,own); a,d=say(ph,v,it['s'])
+                ph,own,oov=g2p(said(tx,v)); assert not oov,oov; ph,own=clean(ph,own); a,d=say(ph,v,it['s']); a=unhiss(a,ph,d,v)
                 a=level(a); ts=np.concatenate([[0],np.cumsum(d)])*600/SR; ws=words(tx); a=trim(a,ts)
                 st=pos/SR
                 for w,(x,y) in enumerate(ws):
@@ -57,10 +104,10 @@ def scene(sc):
             rec['t1']=pos/SR; items.append(rec); put(np.zeros(int(it['p']*SR))); continue
         v=it['spans'][0][0]; ph='';own=[];b=[]
         for n,g in enumerate(grp):
-            p,o,oov=g2p(g['text']); assert not oov,(g['id'],oov); p,o=clean(p,o); b.append(len(ph)); ph+=p; own+=[(n,x) for x in o]
+            p,o,oov=g2p(said(g['text'],v)); assert not oov,(g['id'],oov); p,o=clean(p,o); b.append(len(ph)); ph+=p; own+=[(n,x) for x in o]
             if n<len(grp)-1: ph+=' '; own.append((n,-1))
         assert len(ph)<505,(it['id'],len(ph))
-        a,d=say(ph,v,it['s']); a=level(a); ts=np.concatenate([[0],np.cumsum(d)])*600/SR; aa,off=trim(a,ts)
+        a,d=say(ph,v,it['s']); a=level(unhiss(a,ph,d,v)); ts=np.concatenate([[0],np.cumsum(d)])*600/SR; aa,off=trim(a,ts)
         cuts=[0.0]
         for n in range(1,len(grp)): cuts.append(quiet(aa,ts[b[n]+1]-off,.28,.10))
         cuts.append(len(aa)/SR)

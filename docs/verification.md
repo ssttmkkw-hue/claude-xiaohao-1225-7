@@ -17,6 +17,8 @@ An independent speech recogniser (Parakeet TDT 0.6b, run locally) transcribed al
 - 2,108 spoken words, 43 differences (2.0 %). All were read. They are number formats ("$1.87" for "one dollar and eighty-seven cents"), names ("sophroni", "dillingaham"), or near-homophones ("gym" for "Jim", "awhile"). Two are worth a human ear: "enfolded" heard as "unfolded", and "chilly" as "chili".
 - Word times: 2,040 word onsets compared with the recogniser's. Median offset −57 ms. Deviation from that median: half within 43 ms, 95 % within 124 ms, worst 303 ms. The recogniser's own time steps are 80 ms, so this confirms word-level highlighting without claiming better than about a tenth of a second.
 
+**Della's own voice** (chapters VIII and X to XIII, recorded again): 1,069 words in five chapters, all differences read; they are spellings of the same sound ("gym" for "Jim", "a while"). The blend of voices added a stray "s" of about a tenth of a second where a phrase opened or closed on a vowel ("hair" was heard as "hairs"). `synth.py` now removes it, and the recogniser hears every one of those lines as printed. Whether she sounds natural is for a human ear.
+
 ## The words on the page
 
 `lettering.cjs` sets each of the 128 text blocks on six screens (three phones from 360×640, three wide) and checks that none leaves the screen or touches the controls: all clear. `sweep.cjs` runs the direction at 1,847 moments on a wide and an upright screen: no errors, no missing pictures or sounds.
@@ -25,7 +27,7 @@ An independent speech recogniser (Parakeet TDT 0.6b, run locally) transcribed al
 
 Scripts are in `tools/verify`. All ran in headless Chromium with software graphics.
 
-**Promises the player makes**: `behave.cjs`, 21 checks, all pass, no page errors. They cover: silence before the first touch; pause and resume; next and previous sentence and scene; seeking within and across scenes; a seek rebuilding exactly the picture and lit words that ordinary playing would have reached; changing edition without losing the place; 1.5× speed measured at 1.50× with pitch preserved; the bookmark after a reload; the object theatre opening and returning; glossary and saved words; double-click to hear a sentence; stopping at a scene's end; the ending.
+**Promises the player makes**: `behave.cjs`, 21 checks, all pass, no page errors. They cover: silence before the first touch; pause and resume; next and previous sentence and scene; seeking within and across scenes; a seek rebuilding exactly the picture and lit words that ordinary playing would have reached; changing edition without losing the place; 1.5× speed measured at 1.50× with pitch preserved; the bookmark after a reload; the object theatre opening and returning; the glossary; double-click to hear a sentence; the one setting, the pace of the voice; the ending.
 
 **Coming in**: `entering.cjs`, seven cases, all pass. Opening the book fills the screen from the reader's own tap, then locks a phone upright. Tried as a phone (open, only listen, only read), a WeChat-like browser that refuses the lock, an iPhone-like one without full screen, one that refuses everything, and a desktop. The story plays in every case and goes on after leaving full screen. These are imitations in Chromium; real phones were not used for this check.
 

@@ -76,4 +76,4 @@ Add `works/<id>/` with the same files, load it in `index.html`, and construct `n
 
 ## Saved on the reader's device
 
-Under the key prefix `magi.`: position, preferences, scenes reached, saved words, favourite passages. Nothing is sent anywhere.
+Under the key prefix `magi.`: position, the pace of the voice, and whether old words are explained. Nothing is sent anywhere.
