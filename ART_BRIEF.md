@@ -108,7 +108,7 @@
 
 - **位置底稿**在 `art-requests/reference/`：`watch-shut-layout.png`、`watch-face-layout.png`、`watch-inside-layout.png`。只照它们的位置、大小和朝向，金子的质感要你来画，不要停在底稿的样子。
 
-**交图**：放进 `art-requests/candidates/`，文件名是 `codex-watch-shut.png`、`codex-watch-face.png`、`codex-watch-inside.png`，提交推送就行，不用运行入库脚本，也不要改程序。同一个文件夹里以后会有 `cloud-watch-` 开头的三张，是另一个模型画的，用来比较，请不要照着画。仓库主人选定以后再装进作品。
+**交图**：放进 `art-requests/candidates/`，文件名是 `codex-watch-shut.png`、`codex-watch-face.png`、`codex-watch-inside.png`，提交推送就行，不用运行入库脚本，也不要改程序。仓库主人选定以后再装进作品。
 
 ## 有余力再改进的 1 幅
 
