@@ -27,9 +27,13 @@ Scripts are in `tools/verify`. All ran in headless Chromium with software graphi
 
 **Promises the player makes**: `behave.cjs`, 21 checks, all pass, no page errors. They cover: silence before the first touch; pause and resume; next and previous sentence and scene; seeking within and across scenes; a seek rebuilding exactly the picture and lit words that ordinary playing would have reached; changing edition without losing the place; 1.5× speed measured at 1.50× with pitch preserved; the bookmark after a reload; the object theatre opening and returning; glossary and saved words; double-click to hear a sentence; stopping at a scene's end; the ending.
 
-**Coming in**: `entering.cjs`, seven cases, all pass. Opening the book fills the screen from the reader's own tap, then locks a phone upright. Tried as a phone (open, only listen, only read), a WeChat-like browser that refuses the lock, an iPhone-like one without full screen, one that refuses everything, and a desktop. The story plays in every case and goes on after leaving full screen. These are imitations in Chromium; real phones and WeChat itself have not been tried.
+**Coming in**: `entering.cjs`, seven cases, all pass. Opening the book fills the screen from the reader's own tap, then locks a phone upright. Tried as a phone (open, only listen, only read), a WeChat-like browser that refuses the lock, an iPhone-like one without full screen, one that refuses everything, and a desktop. The story plays in every case and goes on after leaving full screen. These are imitations in Chromium; real phones were not used for this check.
 
 **Coming back**: `returning.cjs`, all pass. If the page is reloaded under the reader within half an hour (the hosted page was updated, or the phone dropped it), it opens on the same moment with one button to go on, in the same edition, instead of on the cover. Later than that the cover offers the place. Every scene was also run across its last second into the next one, up to the end of the story.
+
+**Controls**: `returning.cjs` b and c also check that the controls stay away when one chapter runs into the next, and that they leave by themselves after a touch.
+
+**Safari's engine**: run once in WebKitGTK 2.52 with an iPhone WeChat user agent, an upright window and sound allowed only after a tap: it opens and speaks, also when the recording takes three seconds to arrive; each chapter runs into the next; a reload comes back to its place. Without a tap it stays silent, so the rule was really in force. This is the engine, not an iPhone: the ringer switch, locking the screen, calls, and WeChat on an iPhone have not been tried. The owner reports that WeChat on an Android phone plays well.
 
 **Bad days**: `hardship.cjs`, eight cases, all kept playing with the words lit.
 

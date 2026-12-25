@@ -11,7 +11,9 @@ class Player{
     this.calm=P.calm==null?LL.reducedOS.matches:P.calm; on(LL.reducedOS,'change',()=>{if(this.prefs.calm==null)this.setCalm(LL.reducedOS.matches,true)});
     this.applyPrefs(); this.resize(); on(window,'resize',()=>this.resize()); new ResizeObserver(()=>this.resize()).observe($('#stage'));
     this.ui=new LL.Interface(this); this.letters.onblock=n=>{if(this.prefs.learn)this.ui.gloss(n)}; if(document.fonts)Promise.all([...document.fonts].map(f=>f.load().catch(()=>{}))).then(()=>LL.fx.forget()); this.frame=this.frame.bind(this); requestAnimationFrame(this.frame);
-    on(document,'visibilitychange',()=>{ if(document.hidden){ this.save(); if(this.clock.playing) this.hiddenTimer=setInterval(()=>this.step(performance.now(),true),400) } else clearInterval(this.hiddenTimer) }); on(window,'pagehide',()=>this.save());
+    on(document,'visibilitychange',()=>{ if(document.hidden){ this.save(); if(this.clock.playing) this.hiddenTimer=setInterval(()=>this.step(performance.now(),true),400) } else{ clearInterval(this.hiddenTimer);
+      /* back from a call or a locked screen: the system may have stopped the sound */
+      if(this.clock.playing){this.mixer.unlock();const a=this.mixer.voice;if(a.paused&&!a.ended)this.clock.go()} } }); on(window,'pagehide',()=>this.save());
   }
   applyPrefs(){const r=document.documentElement.style;r.setProperty('--size',this.prefs.size);r.setProperty('--leading',this.prefs.leading);document.body.classList.toggle('nowords',!this.prefs.words);document.body.classList.toggle('learn',!!this.prefs.learn);document.body.classList.toggle('calm',!!this.calm)}
   pref(k,v){this.prefs[k]=v;store.set(this.key+'prefs',this.prefs);this.applyPrefs();if(k==='rate')this.clock.setRate(v)}
@@ -83,7 +85,7 @@ class Player{
   setMode(m){ if(m===this.mode)return; if(this.object){this.resume=false;this.closeObject()} this.mode=m; document.body.dataset.mode=m; this.letters.clear(); this.resize(); this.ui.modeChanged(m); this.sync() }
   /* the page was reloaded under the reader (a new version, or a phone short of memory): back to the same moment, waiting for one tap */
   back(at){ const i=this.scenes.findIndex(s=>s.id===at.s); if(this.started||i<0)return; this.started=true; document.body.classList.add('started'); this.go(i,at.t,false); if(at.m&&at.m!==this.mode)this.setMode(at.m); if(this.mode==='story'||this.mode==='audio'){document.querySelector('#back h2').textContent=this.scene.title;document.body.classList.add('back')} }
-  begin(at){ this.mixer.unlock(); this.started=true; document.body.classList.add('started'); if(at){const i=this.scenes.findIndex(s=>s.id===at.s);this.go(Math.max(0,i),at.t,true)}else this.go(0,0,true) }
+  begin(at){ this.ui.wake(); this.mixer.unlock(); this.started=true; document.body.classList.add('started'); if(at){const i=this.scenes.findIndex(s=>s.id===at.s);this.go(Math.max(0,i),at.t,true)}else this.go(0,0,true) }
 }
 LL.Player=Player;
 /* ── shot helper used by scene scripts: cross-dissolves, ink reveals and cuts between paintings ── */

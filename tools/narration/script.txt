@@ -209,7 +209,8 @@ Instead of obeying, Jim tumbled down on the couch and put his hands under the ba
 <jim>"Dell,"</> said he, <jim>"let's put our Christmas presents away and keep 'em a while.</> {| p=.5}
 <jim>They're too nice to use just at present.</> {p=1.0}
 <jim>I sold the watch to get the money to buy your combs.</> {| s=.84 p=4.6}
-<jim>And now suppose you put the chops on."</> {| s=.88 p=3.4}
+<jim>And now suppose you put the chops on."</> {| s=.88 p=.7}
+[hold chops 20.5]
 
 == magi | XIV | The Magi
 The magi, as you know, were wise men--wonderfully wise men--who brought gifts to the Babe in the manger. {| s=.86 p=.6}

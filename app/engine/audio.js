@@ -1,6 +1,7 @@
 /* The mixer. Voice is an <audio> element (pitch-preserving speed control, exact seeking); everything else is Web Audio.
    Beds and music are *reconciled* with story time every frame, so pausing or seeking always lands on the right sound. */
 (LL=>{
+const SILENT='data:audio/wav;base64,UklGRnQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
 class Mixer{
   constructor(vol){ this.vol=Object.assign({voice:1,music:.85,ambience:.85,effects:.9},vol); this.buf=new Map(); this.beds=new Map(); this.cues=new Map(); this.voice=new Audio(); this.voice.preload='auto'; this.voice.preservesPitch=true; this.duck=1; }
   /* browsers only allow sound after a touch; call this from one */
@@ -11,6 +12,9 @@ class Mixer{
       this.duckNode=c.createGain(); this.duckNode.connect(this.bus.music); this.ambDuck=c.createGain(); this.ambDuck.connect(this.bus.ambience);
       try{ c.createMediaElementSource(this.voice).connect(this.bus.voice); this.wired=true }catch{} }
     if(this.ctx.state!=='running')this.ctx.resume().catch(()=>{});
+    /* iPhones: be heard with the ringer switched off, as an audiobook should; and start the voice element inside the touch itself, because the recording arrives a moment later */
+    try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
+    if(!this.primed){this.primed=true;const v=this.voice;if(!v.src){v.src=SILENT;const p=v.play();if(p)p.catch(()=>{})}}
   }
   setVolume(k,v){this.vol[k]=v; if(this.bus)this.bus[k].gain.setTargetAtTime(v,this.ctx.currentTime,.05); if(k==='voice'&&!this.wired)this.voice.volume=v}
   async load(path){ if(!this.ctx)return null; if(!this.buf.has(path)){const p=LL.blob(path).then(b=>b.arrayBuffer()).then(a=>new Promise((y,n)=>this.ctx.decodeAudioData(a,y,n))).then(b=>{LL.forget(path);p.ready=b;return b}).catch(e=>{console.warn('sound unavailable',path);this.buf.delete(path);return null});this.buf.set(path,p)} return this.buf.get(path) }
