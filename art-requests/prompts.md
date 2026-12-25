@@ -38,13 +38,7 @@ In a poor furnished flat, Della: the same young woman as in reference della-wind
 
 ## cascade
 
-已交。只改窗外，用现在的 cascade 作为底图：
-
-```text
-Edit the given painting. Change only what is seen through the window: replace the yellow autumn leaves with a blurred grey brick backyard wall and a little snow on a roof, late December. Keep the warm light, the woman, her hair, the curtains, the room and the framing exactly unchanged.
-```
-
-原来的提示词留作参考：
+已完成。
 
 参考图：della-window、新的 della-long。
 

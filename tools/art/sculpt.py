@@ -104,12 +104,27 @@ if not only or 'watch-crown' in only:
     for i in range(12): g.d.rectangle(g.p(424+i*13,566,430+i*13,752),fill=255)
     m2=M(); m2.d.rectangle(m2.p(456,740,544,900),fill=255); b=M().ring(500,340,215,46); h=np.maximum(h,relief(m2,8,24)*.7)-relief(g,1.5,2)*.14; h=np.maximum(h,relief(b,8,16)*1.0); al=np.clip(np.maximum.reduce([m.a(),m2.a(),b.a()]),0,1); save('watch-crown',h,GOLD,gf(al,1),strength=8,wear=.5,patina=.4,size=360)
 # ── platinum chain ──
-PT=(198,202,208)
-if not only or 'link-a' in only:
-    m=Image.new('L',(1024,1024),0); d=ImageDraw.Draw(m); d.rounded_rectangle((60,260,964,764),252,outline=255,width=150); a=np.asarray(m).astype('float32')/255; h=gf(a,34)*a**.4; save('link-a',h,PT,gf(a,1.5),strength=13,wear=.25,patina=.5,size=160)
-    m=Image.new('L',(1024,1024),0); d=ImageDraw.Draw(m); d.rounded_rectangle((60,420,964,604),92,fill=255); a=np.asarray(m).astype('float32')/255; h=gf(a,40)*a**.4; save('link-b',h,PT,gf(a,1.5),strength=13,wear=.25,patina=.5,size=160)
-    m=M(); m.ring(210,500,130,52); m.d.rounded_rectangle(m.p(330,440,470,560),30*m.k,fill=255); m.ring(690,500,225,60); a=m.a(); a2=a.copy(); h=gf(a,18)*a**.4; save('swivel',h,PT,gf(a,1),strength=11,wear=.3,patina=.5,size=300)
-    m=M(); m.d.rounded_rectangle(m.p(60,455,940,545),45*m.k,fill=255); m.disc(60+22,500,62).disc(940-22,500,62).disc(500,500,70); a=m.a(); h=gf(a,20)*a**.4; save('tbar',h,PT,gf(a,1),strength=11,wear=.3,patina=.5,size=300)
+PT=(188,190,192)
+def tube(sd,r,flat=1.0):
+    """height of a round wire whose centre line is sd px away; flat<1 files the top off, as on a curb chain"""
+    return np.minimum(np.sqrt(np.clip(1-(sd/r)**2,0,1)),flat)
+def cover(sd,r): return np.clip((r-sd)/3+.5,0,1)
+def oval(cx,cy,a,b,t,S=1024):
+    """distance to the outline of an oval, near enough for a wire, and the turned coordinates"""
+    y,x=np.mgrid[0:S,0:S].astype('float32')*1000/S; x-=cx; y-=cy; u=x*np.cos(t)+y*np.sin(t); v=-x*np.sin(t)+y*np.cos(t)
+    q=np.hypot(u/a,v/b)+1e-6; g=np.hypot(u/a**2,v/b**2)/q+1e-6; return np.abs(q-1)/g,u,v
+if not only or 'curb' in only:
+    # a curb link lies flat, turned across the chain; `curb-top` is the half that passes over the next link
+    sd,u,v=oval(500,500,345,205,-.62); h=tube(sd,92,.80); al=cover(sd,92); h=gf(h,5)*al**.4
+    save('curb',h,PT,al,strength=9,wear=.12,patina=.45,size=160); yy=np.mgrid[0:1024,0:1024][0]/1024; save('curb-top',h,PT,al*np.clip((.47-yy)/.05,0,1),strength=9,wear=.12,patina=.45,size=160)
+    # the swivel that takes the bow of the watch: eye, turning barrel, long hook with its sprung gate
+    sd1,_,_=oval(120,500,78,78,0); sd2,_,_=oval(660,500,268,150,0); y,x=np.mgrid[0:1024,0:1024].astype('float32')*1000/1024; bar=np.maximum(np.abs(x-300)-88,0); sb=np.hypot(bar,y-500); col=np.hypot(np.maximum(np.abs(x-372)-10,0),y-500)
+    h=np.maximum.reduce([tube(sd1,34)*.7,tube(sb,50),tube(col,74),tube(sd2,44)*.9]); al=np.maximum.reduce([cover(sd1,34),cover(sb,50),cover(col,74),cover(sd2,44)]); nub=np.hypot(x-610,y-322); h=np.maximum(h,tube(nub,40)); al=np.maximum(al,cover(nub,40)); seam=np.exp(-((x-770)/7)**2)*(y<500); h=h-.35*seam*al; h=gf(h,4)*al**.4
+    save('swivel',h,PT,al,strength=9,wear=.15,patina=.5,size=300)
+    # the spring ring at the other end: an eye and a plain ring with a small catch
+    sd1,_,_=oval(150,500,82,82,0); sd2,_,_=oval(590,500,300,300,0); nub=np.hypot(x-590-300*np.cos(-2.2),y-500-330*np.sin(-2.2)); h=np.maximum.reduce([tube(sd1,34)*.7,tube(sd2,52),tube(nub,36)]); al=np.maximum.reduce([cover(sd1,34),cover(sd2,52),cover(nub,36)]); ang=np.arctan2(y-500,x-590)
+    for q in (-2.45,-1.35): h=h-.35*np.exp(-((ang-q)/.018)**2)*cover(sd2,52)
+    h=gf(h,4)*al**.4; save('spring-ring',h,PT,al,strength=9,wear=.15,patina=.5,size=300)
 # ── the old leather strap ──
 if not only or 'strap' in only:
     im=Image.new('L',(1024,1024),0); d=ImageDraw.Draw(im); d.rounded_rectangle((30,400,994,624),60,fill=255); a=np.asarray(im).astype('float32')/255; st=Image.new('L',(1024,1024),0); d=ImageDraw.Draw(st)
